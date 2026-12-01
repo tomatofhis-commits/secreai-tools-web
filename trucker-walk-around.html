@@ -32,6 +32,7 @@
         <a href="#features">主な特徴</a>
         <a href="#controls">操作方法</a>
         <a href="#notes">注意点</a>
+        <a href="#changelog">更新履歴</a>
         <a href="https://github.com/tomatofhis-commits/ETS2-ATS-TruckerWalkAround" target="_blank" rel="noopener noreferrer" style="color: #059669; font-weight: 700;">GitHub</a>
         <div class="lang-switcher">
           <button id="lang-btn" class="lang-btn" aria-label="Switch Language">
@@ -199,7 +200,7 @@
           </div>
           <h3 class="feature-heading">アップデート時も安心のフェイルセーフ設計</h3>
           <p class="feature-desc">
-            ゲーム本体のアップデートによりプラグインとの互換性がなくなった場合、ランチャーがバージョン不整合を検知し、<strong>プラグインファイルがコピーされない安全設計</strong>になっています。古いDLLが残ってゲームが起動時にクラッシュする事故を未然に防ぎます。
+            AoBスキャン方式により、マイナーアップデート（1.62.x等）によるメモリアドレスのズレを自動吸収します。一方で、メジャーアップデート（1.63以上）など互換性が失われた場合はランチャーがバージョン不整合を検知し、<strong>プラグインファイルがコピーされない安全設計</strong>でクラッシュを未然に防ぎます。
           </p>
         </div>
 
@@ -215,6 +216,27 @@
           <h3 class="feature-heading">PhysX物理エンジン直結＆安全ガード機能</h3>
           <p class="feature-desc">
             ゲーム内の物理コライダーとリアルタイムに当たり判定を行い、坂道や最大0.45mの段差・縁石の昇降、重力落下を再現。さらに<strong>パーキングブレーキを引いている実車走行画面でのみ降車可能</strong>とし、歩行中は車両操作の自動ロックとHUD非表示で高い没入感を提供します。
+          </p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="feature-box">
+          <div class="feature-icon-circle icon-circle-blue">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="21" x2="4" y2="14"></line>
+              <line x1="4" y1="10" x2="4" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12" y2="3"></line>
+              <line x1="20" y1="21" x2="20" y2="16"></line>
+              <line x1="20" y1="12" x2="20" y2="3"></line>
+              <line x1="1" y1="14" x2="7" y2="14"></line>
+              <line x1="9" y1="8" x2="15" y2="8"></line>
+              <line x1="17" y1="16" x2="23" y2="16"></line>
+            </svg>
+          </div>
+          <h3 class="feature-heading">マウス感度調整＆自然な視点制御 (v1.1.0)</h3>
+          <p class="feature-desc">
+            ランチャー画面にマウス感度スライダー（<code>0.50x</code> 〜 <code>2.00x</code>）を搭載し、設定は <code>settings.ini</code> に保存されてゲーム中もリアルタイムに反映されます。さらに歩行中の上下視点（Pitch）を ±89.0° に制限し、真上・真下での不自然な視点反転を防止します。
           </p>
         </div>
       </div>
@@ -357,6 +379,54 @@
               <li><strong>v1.0.2 (2026-11-13):</strong> 起動時パターン（AoB）スキャン方式を導入し、マイナーアップデート時のアドレスズレを自動吸収して地面・障害物認識を安定化（1.63以上のメジャーアップデート時は安全停止）。</li>
               <li><strong>v1.0.1 (2026-11-12):</strong> デスクトップUI上でのF9誤作動防止（走行中かつパーキングブレーキON時のみ歩行可能）、Noclip（Alt）を歩行中のみに限定、外部契約オートセーブの安全性向上、公式アイコン適用。</li>
               <li><strong>v1.0-beta (2026-11-08):</strong> 初回公開。ATS / ETS2 向け PhysX 連動歩行プラグイン、車両操作自動ロック、HUD自動非表示、外部ランチャーによる自動設定・クリーン削除機能を実装。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Changelog Section -->
+      <div id="changelog" class="section-header" style="margin-top: 70px;">
+        <h2 class="section-title">更新履歴</h2>
+        <p class="section-description">
+          TruckerWalkAround のバージョンごとの主な変更点・改善内容です。
+        </p>
+      </div>
+
+      <div class="notice-card" style="margin-bottom: 36px; border-color: #cbd5e1;">
+        <div class="notice-header" style="background: linear-gradient(135deg, #f8fafc, #f1f5f9); border-bottom-color: #e2e8f0;">
+          <span class="notice-badge" style="background-color: #059669;">Changelog</span>
+          <h3 class="notice-title" style="color: #0f172a;">リリース履歴 (v1.1.0 〜 v1.0-beta)</h3>
+        </div>
+        <div class="notice-body" style="padding: 24px 28px;">
+          <div style="margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border);">
+            <h4 style="font-size: 1.08rem; color: #059669; margin-bottom: 10px; font-weight: 700;">v1.1.0 (2026-12-02)</h4>
+            <ul style="margin-left: 20px; line-height: 1.8; color: var(--text-main);">
+              <li><strong>上下視点（Pitch）の角度制限：</strong>歩行モード中の真上・真下（±89.0°）での視点反転・過度な回転をクランプ。</li>
+              <li><strong>マウス感度調整機能：</strong>ランチャーに感度スライダー（<code>0.50x</code> 〜 <code>2.00x</code>）を追加。設定は <code>settings.ini</code> に保存され、リアルタイムで反映。</li>
+            </ul>
+          </div>
+
+          <div style="margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border);">
+            <h4 style="font-size: 1.08rem; color: var(--text-main); margin-bottom: 10px; font-weight: 700;">v1.0.2 (2026-11-13)</h4>
+            <ul style="margin-left: 20px; line-height: 1.8; color: var(--text-main);">
+              <li><strong>AoBスキャン方式の導入：</strong>メモリ上のパターンからシーンフォーカス関連アドレスを自動検出する方式へ刷新。マイナーアップデート（1.62.x等）によるアドレスズレを自動吸収し、メジャーアップデート（1.63以上）時はランチャー側で検知してプラグイン配置を安全に停止。</li>
+            </ul>
+          </div>
+
+          <div style="margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border);">
+            <h4 style="font-size: 1.08rem; color: var(--text-main); margin-bottom: 10px; font-weight: 700;">v1.0.1 (2026-11-12)</h4>
+            <ul style="margin-left: 20px; line-height: 1.8; color: var(--text-main);">
+              <li><strong>歩行モード移行（F9キー）の安全ガード：</strong>デスクトップUI上での誤作動をロックし、「走行画面」かつ「パーキングブレーキON」の2重条件を満たした場合のみ歩行を許可。</li>
+              <li><strong>Noclip切替（Altキー）の制御改善：</strong>歩行中のみに限定し、通常運転中の誤作動を防止。</li>
+              <li><strong>外部契約（World of Trucks）オートセーブの安全性向上：</strong>物理座標を変更せず独立した物理シーンクエリとRaycastで当たり判定を維持。</li>
+              <li><strong>公式アイコンの適用：</strong>公式アイコン（<code>TWAico.ico</code>）をランチャーおよびインストーラーに適用。</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 style="font-size: 1.08rem; color: var(--text-main); margin-bottom: 10px; font-weight: 700;">v1.0-beta (2026-11-08)</h4>
+            <ul style="margin-left: 20px; line-height: 1.8; color: var(--text-main);">
+              <li><strong>初期リリース：</strong>ETS2 / ATS 向け PhysX 物理歩行、車両操作自動ロック、HUD自動非表示、ランチャーによる一時配置・自動削除、<code>config.cfg</code> 自動設定。</li>
             </ul>
           </div>
         </div>

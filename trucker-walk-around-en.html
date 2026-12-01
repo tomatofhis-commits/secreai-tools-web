@@ -32,6 +32,7 @@
         <a href="#features">Features</a>
         <a href="#controls">Controls</a>
         <a href="#notes">Notes</a>
+        <a href="#changelog">Changelog</a>
         <a href="https://github.com/tomatofhis-commits/ETS2-ATS-TruckerWalkAround" target="_blank" rel="noopener noreferrer" style="color: #059669; font-weight: 700;">GitHub</a>
         <div class="lang-switcher">
           <button id="lang-btn" class="lang-btn" aria-label="Switch Language">
@@ -199,7 +200,7 @@
           </div>
           <h3 class="feature-heading">Update-Safe Fail-Safe Design</h3>
           <p class="feature-desc">
-            If ETS2 or ATS receives a game update that breaks binary compatibility, the launcher detects the version mismatch and <strong>prevents the plugin from being copied</strong>, protecting your game from startup crashes.
+            Using AoB scanning, the plugin automatically adapts to minor game updates (such as 1.62.x) without breaking ground or obstacle detection. For major updates (1.63+) that alter compatibility, the launcher detects the version mismatch and <strong>prevents the plugin from being copied</strong>, protecting your game from startup crashes.
           </p>
         </div>
 
@@ -215,6 +216,27 @@
           <h3 class="feature-heading">PhysX Collision &amp; Safety Locks</h3>
           <p class="feature-desc">
             Directly queries the in-game PhysX scene for ground slopes, steps up to 0.45m, and obstacles. Walk mode only activates during active driving with the <strong>parking brake engaged</strong>, automatically locking truck controls and hiding the HUD for full immersion.
+          </p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="feature-box">
+          <div class="feature-icon-circle icon-circle-blue">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="21" x2="4" y2="14"></line>
+              <line x1="4" y1="10" x2="4" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12" y2="3"></line>
+              <line x1="20" y1="21" x2="20" y2="16"></line>
+              <line x1="20" y1="12" x2="20" y2="3"></line>
+              <line x1="1" y1="14" x2="7" y2="14"></line>
+              <line x1="9" y1="8" x2="15" y2="8"></line>
+              <line x1="17" y1="16" x2="23" y2="16"></line>
+            </svg>
+          </div>
+          <h3 class="feature-heading">Mouse Sensitivity &amp; Natural Camera Clamping (v1.1.0)</h3>
+          <p class="feature-desc">
+            Includes a mouse sensitivity slider (<code>0.50x</code> to <code>2.00x</code>) in the launcher, saved to <code>settings.ini</code> and applied in real time while playing. Vertical camera pitch is also clamped to ±89.0° during walk mode to prevent unnatural camera flipping when looking straight up or down.
           </p>
         </div>
       </div>
@@ -357,6 +379,54 @@
               <li><strong>v1.0.2 (2026-11-13):</strong> Introduced startup AoB pattern scanning to automatically absorb minor update address shifts and stabilize ground/obstacle detection (safely halts on major 1.63+ updates).</li>
               <li><strong>v1.0.1 (2026-11-12):</strong> Added F9 safety guard (walking allowed only while driving with parking brake ON), restricted Noclip (Alt) to walking mode, improved World of Trucks autosave safety, and applied the official app icon.</li>
               <li><strong>v1.0-beta (2026-11-08):</strong> Initial release with PhysX-linked walking physics for ATS/ETS2, automatic vehicle control lock, HUD auto-hide, and safe external launcher management.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Changelog Section -->
+      <div id="changelog" class="section-header" style="margin-top: 70px;">
+        <h2 class="section-title">Changelog</h2>
+        <p class="section-description">
+          Release history and key improvements for TruckerWalkAround.
+        </p>
+      </div>
+
+      <div class="notice-card" style="margin-bottom: 36px; border-color: #cbd5e1;">
+        <div class="notice-header" style="background: linear-gradient(135deg, #f8fafc, #f1f5f9); border-bottom-color: #e2e8f0;">
+          <span class="notice-badge" style="background-color: #059669;">Changelog</span>
+          <h3 class="notice-title" style="color: #0f172a;">Release History (v1.1.0 - v1.0-beta)</h3>
+        </div>
+        <div class="notice-body" style="padding: 24px 28px;">
+          <div style="margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border);">
+            <h4 style="font-size: 1.08rem; color: #059669; margin-bottom: 10px; font-weight: 700;">v1.1.0 (2026-12-02)</h4>
+            <ul style="margin-left: 20px; line-height: 1.8; color: var(--text-main);">
+              <li><strong>Vertical Pitch Clamping:</strong> Clamped vertical look angles to ±89.0° during walk mode to prevent camera flipping at straight up/down angles.</li>
+              <li><strong>Mouse Sensitivity Slider:</strong> Added a sensitivity slider (<code>0.50x</code> to <code>2.00x</code>) in the launcher, saved to <code>settings.ini</code> and applied in real time.</li>
+            </ul>
+          </div>
+
+          <div style="margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border);">
+            <h4 style="font-size: 1.08rem; color: var(--text-main); margin-bottom: 10px; font-weight: 700;">v1.0.2 (2026-11-13)</h4>
+            <ul style="margin-left: 20px; line-height: 1.8; color: var(--text-main);">
+              <li><strong>AoB Scanning Architecture:</strong> Replaced static offsets with Array-of-Bytes pattern scanning for scene focus addresses, automatically adapting to minor updates (1.62.x) while safely blocking deployment on major updates (1.63+).</li>
+            </ul>
+          </div>
+
+          <div style="margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border);">
+            <h4 style="font-size: 1.08rem; color: var(--text-main); margin-bottom: 10px; font-weight: 700;">v1.0.1 (2026-11-12)</h4>
+            <ul style="margin-left: 20px; line-height: 1.8; color: var(--text-main);">
+              <li><strong>Walk Mode Safety Guard (F9):</strong> Locked walk mode activation in desktop UI menus and enforced a dual condition requiring both active driving view and Parking Brake ON.</li>
+              <li><strong>Noclip Toggle Guard (Alt):</strong> Restricted Noclip toggling to walk mode only to prevent accidental triggers while driving.</li>
+              <li><strong>World of Trucks Autosave Safety:</strong> Maintained collision via independent physics scene queries and raycasts without altering truck coordinates.</li>
+              <li><strong>Official Application Icon:</strong> Applied the official icon (<code>TWAico.ico</code>) to the launcher and installer.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 style="font-size: 1.08rem; color: var(--text-main); margin-bottom: 10px; font-weight: 700;">v1.0-beta (2026-11-08)</h4>
+            <ul style="margin-left: 20px; line-height: 1.8; color: var(--text-main);">
+              <li><strong>Initial Release:</strong> PhysX-integrated free walk plugin for ETS2 / ATS, automatic vehicle control lock, HUD auto-hide, temporary launcher-managed DLL deployment, and automatic <code>config.cfg</code> setup.</li>
             </ul>
           </div>
         </div>
