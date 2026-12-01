@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saving Tokens on Pasted Images &amp; Long Text with the MCP App "Board (Local AI Space)" | SecreAI &amp; Tools</title>
+  <meta name="description" content="Learn how the MCP App 'Board (Local AI Space)' preprocesses pasted screenshots and long text with a local AI so you only send minimal results to cloud AI, covering what standard MCP servers cannot.">
+  <link rel="canonical" href="https://amachi-tools.win/article-mcp-app-board-en.html">
+  <link rel="alternate" hreflang="ja" href="https://amachi-tools.win/article-mcp-app-board.html">
+  <link rel="alternate" hreflang="en" href="https://amachi-tools.win/article-mcp-app-board-en.html">
+  <link rel="alternate" hreflang="x-default" href="https://amachi-tools.win/article-mcp-app-board.html">
+  <link rel="icon" href="image/SecreAIicon1.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7695104877965082" crossorigin="anonymous"></script>
+  <style>
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .article-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+    .toc-box {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin: 24px 0 32px;
+    }
+    .toc-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+    .toc-list {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 6px;
+    }
+    .toc-list a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .toc-list a:hover {
+      text-decoration: underline;
+    }
+    .callout-box {
+      border-left: 4px solid var(--primary);
+      background: var(--primary-light);
+      padding: 16px 20px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 20px 0;
+    }
+    .callout-box.purple {
+      border-left-color: #7c3aed;
+      background: #f5f3ff;
+    }
+    .callout-box strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+    .architecture-flow {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin: 24px 0;
+      display: grid;
+      gap: 14px;
+    }
+    .flow-step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+    .flow-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .article-figure {
+      margin: 20px 0 28px;
+      text-align: center;
+    }
+    .article-figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .article-figure figcaption {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      font-family: Consolas, Monaco, 'Courier New', monospace;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 16px 0 24px;
+      border: 1px solid #1e293b;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <img src="image/SecreAIicon1.png" alt="SecreAI Icon" class="nav-logo-img">
+        <span><span class="logo-accent">SecreAI</span> &amp; Tools</span>
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html">Home</a>
+        <a href="index.html#tools">Tools</a>
+        <a href="index.html#articles" class="nav-active">Articles</a>
+        <a href="about-en.html">About</a>
+        <a href="contact-en.html">Contact</a>
+        <div class="lang-switcher">
+          <button id="lang-btn" class="lang-btn" aria-label="Switch Language">
+            <span class="lang-code">EN / JA</span>
+            <span id="current-lang-text">日本語</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-breadcrumb">
+    <div class="container">
+      <ul class="breadcrumb-list">
+        <li><a href="index.html">Home</a></li>
+        <li><span>/</span></li>
+        <li><a href="index.html#articles">Articles</a></li>
+        <li><span>/</span></li>
+        <li style="color: var(--text-main); font-weight: 600;">MCP App "Board (Local AI Space)"</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="page-hero-compact">
+    <div class="container">
+      <div class="section-badge">Tech Article / MCP App</div>
+      <h1 class="page-hero-title">Saving Tokens on Pasted Images &amp; Long Text with the MCP App "Board (Local AI Space)"</h1>
+      <p class="page-hero-subtitle">A dedicated workspace that preprocesses pasted screenshots and long text with a local AI—covering the gap where standard MCP server token-saving does not apply.</p>
+      <div class="article-meta">
+        <span class="article-tag">Antigravity</span>
+        <span class="article-tag">MCP App</span>
+        <span class="article-tag">Local AI</span>
+        <span class="article-tag">Cost Optimization</span>
+        <span>Published: December 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section legal-section">
+    <div class="container">
+      <div class="legal-card">
+        <div class="legal-content">
+
+          <p>In a previous article (<a href="article-antigravity-local-ai-mcp-en.html">How to Cut Development Costs with Antigravity × Local AI (MCP Server)</a>), I introduced a hybrid workflow that delegates heavy text tasks such as code search and log analysis to a local LLM to reduce cloud AI token consumption.</p>
+
+          <div class="callout-box purple">
+            <strong>Token Consumption That MCP Servers Alone Cannot Prevent</strong>
+            Even when an MCP server saves tokens on file reads and searches, <strong>that optimization does not apply to screenshots or long text pasted directly into the chat input</strong>. Those raw inputs are sent straight to the cloud AI, consuming tokens every time you paste.
+          </div>
+
+          <p>To cover this gap, I built a dedicated workspace in the Antigravity side pane: the MCP App <strong>"Board (Local AI Space)"</strong>.</p>
+
+          <div class="toc-box">
+            <div class="toc-title">Table of Contents</div>
+            <ol class="toc-list">
+              <li><a href="#what-is-board">What Is the MCP App "Board (Local AI Space)"?</a></li>
+              <li><a href="#how-it-works">How It Works (Cloud AI Decides the Local AI Task)</a></li>
+              <li><a href="#how-to-build">You Can Build This Just by Asking Antigravity</a></li>
+              <li><a href="#summary">Summary: Files via MCP Server, Pastes via "Board"</a></li>
+            </ol>
+          </div>
+
+          <h2 id="what-is-board">1. What Is the MCP App "Board (Local AI Space)"?</h2>
+          <p>"Board" is a <strong>dedicated local AI workspace</strong> where you can drop images, PDFs, long text, or URLs instead of pasting them directly into the chat box. It stays docked in Antigravity's right-hand side pane.</p>
+
+          <div class="callout-box">
+            <strong>No More Saving &amp; Managing Temporary Files</strong>
+            With a traditional MCP server, you could achieve similar local preprocessing by saving a screenshot or long text as a local file first and having the server read it. However, naming, saving, and later cleaning up temporary files adds friction.<br>
+            With "Board", you simply press <code>Ctrl + V</code> without saving anything to disk—cutting out extra steps and keeping your workspace free of stray temporary files.
+          </div>
+
+          <figure class="article-figure">
+            <img src="image/MCPapp.jpg" alt="MCP App Board (Local AI Space) open in the Antigravity side pane">
+            <figcaption>The MCP App "Board (Local AI Space)" docked in the right-hand side pane of Antigravity</figcaption>
+          </figure>
+
+          <p>The interface includes the following features, making it useful both as a staging area and for standalone local AI preprocessing:</p>
+          <ul>
+            <li><strong>Input Area (Paste &amp; Drop):</strong> Supports pasting screenshots, text, and URLs via <code>Ctrl + V</code>, as well as drag-and-drop or file selection for images, PDFs, and text files.</li>
+            <li><strong>Text / URL / Memo Box:</strong> Paste text or URLs (<code>https://...</code>) and add supplementary instructions.</li>
+            <li><strong>Presets &amp; Custom Prompts:</strong> Run the local AI directly (<code>Ctrl + Enter</code>) using presets such as Transcribe, Structure, Summarize, Convert to Table, Extract Errors, Organize Specs, or a custom prompt.</li>
+            <li><strong>Output, History &amp; Settings:</strong> Copy results, send them to chat, or attach them to context, along with history and settings tabs.</li>
+          </ul>
+
+          <h2 id="how-it-works">2. How It Works (Cloud AI Decides the Local AI Task)</h2>
+          <p>When working with the chat agent, you do not need to write detailed instructions for the local AI yourself—just include the keyword <strong>"Board"</strong> (or <strong>"ボード"</strong> in Japanese) in your prompt.</p>
+
+          <div class="architecture-flow">
+            <div class="flow-step">
+              <div class="flow-num">1</div>
+              <div>
+                <strong>Paste your screenshot or long text onto the Board</strong><br>
+                Instead of pasting into the chat input, paste your image or long text into the "Board (Local AI Space)" pane on the right.
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">2</div>
+              <div>
+                <strong>Include the keyword "Board" in your chat prompt</strong><br>
+                Ask the cloud AI as usual—for example, "Find the error cause from the screenshot on the Board" or "Summarize what's on the Board and propose an implementation plan."
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">3</div>
+              <div>
+                <strong>The cloud AI decides what the local AI should do</strong><br>
+                Based on your request, the cloud AI determines what needs to be extracted or analyzed from the Board and instructs the local AI accordingly.
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">4</div>
+              <div>
+                <strong>Only the local AI's output is passed to the cloud AI</strong><br>
+                The local AI processes the image or long text on the Board and returns only the distilled result to the cloud AI, avoiding raw token bloat.
+              </div>
+            </div>
+          </div>
+
+          <div class="callout-box">
+            <strong>Key Point: Cloud AI Orchestrates the Local AI</strong>
+            You only need to ask naturally—such as "Check the Board and do X." Whether the local AI should transcribe an error message or summarize a specification is decided by the cloud AI, saving tokens without extra effort.
+          </div>
+
+          <h2 id="how-to-build">3. You Can Build This Just by Asking Antigravity</h2>
+          <p>From the MCP App UI and MCP server implementation to the keyword-triggered skill definition, <strong>you do not have to write the code from scratch—you can ask Antigravity in plain language to build and package it as a plugin</strong>.</p>
+
+          <h3>4 Things to Include in Your Request</h3>
+          <ul>
+            <li><strong>Goal:</strong> Explain that you want to preprocess pasted screenshots and long text with a local AI to save cloud AI tokens.</li>
+            <li><strong>UI Requirements:</strong> Specify an MCP App in the side pane that supports <code>Ctrl + V</code> and drag-and-drop for images and text.</li>
+            <li><strong>Integration &amp; Skill:</strong> Ask it to create a skill so that mentioning "Board" in chat lets the cloud AI decide the local AI task and read only the processed result.</li>
+            <li><strong>Local AI Environment:</strong> State your LM Studio URL (e.g., <code>http://localhost:1234/v1</code>) and the model you use (including a vision-capable VLM if you handle images).</li>
+          </ul>
+
+          <h3>Example Prompt You Can Use</h3>
+          <pre class="code-block">Please create an MCP App called "Board (Local AI Space)" as a plugin for Antigravity's side pane.
+
+[Goal]
+Screenshots and long text pasted directly into the chat bypass MCP server token savings, so I want a staging and preprocessing space powered by my local AI.
+
+[UI Requirements]
+- Support Ctrl+V and drag-and-drop for images, PDFs, long text, and URLs.
+- Include preset buttons (Transcribe, Summarize, Extract Errors, etc.) and a custom prompt field to run the local AI directly.
+
+[Integration &amp; Skill]
+- Create a skill so that when I mention "Board" in chat, the cloud AI decides what to extract or analyze based on my request, delegates the Board content to the local AI, and receives only the processed result.
+
+[Local AI Environment]
+- Use LM Studio (http://localhost:1234/v1) with a local model (e.g., Gemma 4 12B / vision-capable model).</pre>
+
+          <div class="callout-box purple">
+            <strong>Tip: Start Simple and Iterate</strong>
+            Rather than asking for every feature at once, start with basic pasting plus local AI integration, then ask Antigravity to add tabs or preset buttons as you use it.
+          </div>
+
+          <h2 id="summary">4. Summary: Files via MCP Server, Pastes via "Board"</h2>
+          <p>By letting an <strong>MCP server</strong> handle workspace files and logs while the <strong>MCP App "Board"</strong> handles pasted screenshots and long text, you can close the remaining gap in cloud AI token consumption.</p>
+
+          <p>For details on setting up the MCP server side and running local LLMs (Gemma 4 / LM Studio), see <a href="article-antigravity-local-ai-mcp-en.html">How to Cut Development Costs with Antigravity × Local AI (MCP Server)</a>.</p>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-info">
+        <p class="footer-title">SecreAI &amp; Tools</p>
+        <p class="footer-sub">Developed &amp; Maintained by amachi</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about-en.html">About</a>
+        <a href="contact-en.html">Contact</a>
+        <a href="privacy-en.html">Privacy Policy</a>
+        <a href="disclaimer-en.html">Disclaimer</a>
+      </div>
+      <div class="footer-copy">
+        <p>&copy; 2026 amachi. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

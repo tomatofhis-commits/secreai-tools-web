@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3 Mini-Tools Built for Personal Use (AI Meeting / TVList / YouTube Bilingual Subtitles) | SecreAI &amp; Tools</title>
+  <meta name="description" content="Introducing three mini-tools built for personal curiosity and everyday convenience: AI Meeting, TVList Manager, and Creating_YouTube_subtitles.">
+  <link rel="canonical" href="https://amachi-tools.win/article-personal-mini-tools-en.html">
+  <link rel="alternate" hreflang="ja" href="https://amachi-tools.win/article-personal-mini-tools.html">
+  <link rel="alternate" hreflang="en" href="https://amachi-tools.win/article-personal-mini-tools-en.html">
+  <link rel="alternate" hreflang="x-default" href="https://amachi-tools.win/article-personal-mini-tools.html">
+  <link rel="icon" href="image/SecreAIicon1.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7695104877965082" crossorigin="anonymous"></script>
+  <style>
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .article-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+    .toc-box {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin: 24px 0 32px;
+    }
+    .toc-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+    .toc-list {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 6px;
+    }
+    .toc-list a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .toc-list a:hover {
+      text-decoration: underline;
+    }
+    .callout-box {
+      border-left: 4px solid var(--primary);
+      background: var(--primary-light);
+      padding: 16px 20px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 20px 0;
+    }
+    .callout-box.amber {
+      border-left-color: var(--accent-amber);
+      background: var(--accent-amber-light);
+    }
+    .callout-box.purple {
+      border-left-color: var(--accent-purple);
+      background: var(--accent-purple-light);
+    }
+    .callout-box strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+    .article-figure {
+      margin: 22px 0 28px;
+      padding: 16px;
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+    .article-figure img {
+      max-width: min(100%, 640px);
+      height: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .article-figure figcaption {
+      margin-top: 8px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+    .tool-summary-card {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      margin: 18px 0 24px;
+    }
+    .tool-summary-card ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 6px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <img src="image/SecreAIicon1.png" alt="SecreAI Icon" class="nav-logo-img">
+        <span><span class="logo-accent">SecreAI</span> &amp; Tools</span>
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html">Home</a>
+        <a href="index.html#tools">Tools</a>
+        <a href="index.html#articles" class="nav-active">Articles</a>
+        <a href="about-en.html">About</a>
+        <a href="contact-en.html">Contact</a>
+        <div class="lang-switcher">
+          <button id="lang-btn" class="lang-btn" aria-label="Switch Language">
+            <span class="lang-code">EN / JA</span>
+            <span id="current-lang-text">日本語</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-breadcrumb">
+    <div class="container">
+      <a href="index.html">Home</a> &gt; <a href="index.html#articles">Articles</a> &gt; 3 Mini-Tools Built for Personal Use
+    </div>
+  </div>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>3 Mini-Tools Built for Personal Use (AI Meeting / TVList / YouTube Bilingual Subtitles)</h1>
+      <p>Alongside my public apps, here are three quick tools I built out of personal curiosity and to solve small everyday annoyances.</p>
+      <div class="article-meta">
+        <span class="article-tag">Indie Dev</span>
+        <span class="article-tag">Local AI</span>
+        <span class="article-tag">Chrome Extension</span>
+        <span class="article-tag">Python</span>
+        <span>Published: 2026-11-24</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="legal-card">
+        <div class="legal-content">
+
+          <p>While this site focuses on desktop apps and Chrome extensions polished for public release, I also build smaller utilities <strong>strictly for my own use</strong>—quick experiments or tools to fix minor daily friction.</p>
+          <p>In this post, I am sharing three of them: <strong>AI Meeting</strong>, <strong>TVList Manager</strong>, and <strong>Creating_YouTube_subtitles</strong>, along with the motivation, design ideas, and hurdles behind each.</p>
+
+          <div class="toc-box">
+            <div class="toc-title">Table of Contents</div>
+            <ol class="toc-list">
+              <li><a href="#ai-meeting">1. AI Meeting: Automated Local AI Discussions &amp; MCP Server</a></li>
+              <li><a href="#tvlist">2. TVList Manager: Recording Overlap Checker &amp; EPG Schedule</a></li>
+              <li><a href="#youtube-subtitles">3. Creating_YouTube_subtitles: High-Accuracy Bilingual YouTube Subtitles</a></li>
+              <li><a href="#summary">Summary: The Joy of Building Small Tools for Yourself</a></li>
+            </ol>
+          </div>
+
+          <!-- 1. AI Meeting -->
+          <h2 id="ai-meeting">1. AI Meeting: Automated Local AI Discussions &amp; MCP Server</h2>
+          <p>This desktop tool started as a playful experiment: <strong>"What happens if I let local AI models running on LM Studio or Ollama hold a meeting with each other?"</strong></p>
+
+          <figure class="article-figure">
+            <img src="image/AI_MeetingSS.jpg" alt="AI Meeting main window screenshot" loading="lazy">
+            <figcaption>AI Meeting: Configure multiple AI personas and run turn-based discussions automatically</figcaption>
+          </figure>
+
+          <div class="tool-summary-card">
+            <strong>Key Features</strong>
+            <ul>
+              <li><strong>Turn-Based Multi-Persona Meetings:</strong> Assign roles such as Facilitator, Wild Ideas, Visionary, Practical Planner, and Casual Perspective, then let them debate for a set number of turns.</li>
+              <li><strong>Context Management:</strong> Preserves conversation history while allowing compression or reset when context grows too long.</li>
+              <li><strong>Web Search &amp; Summaries:</strong> Optionally integrates Tavily web search and exports a chair summary or Markdown log after the meeting.</li>
+            </ul>
+          </div>
+
+          <h3>From a Toy Project to an Antigravity MCP Server</h3>
+          <p>It was fun to watch on its own, but I soon realized <strong>it could be interesting to wire it into Antigravity as an MCP server</strong> to assist with brainstorming and design reviews.</p>
+          <p>In the MCP server version, to avoid conformity bias toward the first speaker, it uses a 4-step pipeline: <strong>Independent Opinions → Chair Agenda Setting → Main Debate → Final Report by a Dedicated Conclusion Agent</strong>.</p>
+
+          <div class="callout-box">
+            <strong>Related Article:</strong>
+            For details on integrating local LLMs into Antigravity as an MCP server, see <a href="article-antigravity-local-ai-mcp-en.html">How to Cut Development Costs with Antigravity × Local AI (MCP Server)</a>.
+          </div>
+
+          <!-- 2. TVList Manager -->
+          <h2 id="tvlist">2. TVList Manager: Recording Overlap Checker &amp; EPG Schedule</h2>
+          <p>During seasonal TV schedule changes, new shows and specials make it hard to track which tuner should record what without time conflicts. I built <strong>TVList Manager</strong>, a Chrome extension (Manifest V3), to <strong>quickly jot down schedules and detect overlaps</strong>.</p>
+
+          <figure class="article-figure">
+            <img src="image/TV_List_ManagerSS.jpg" alt="TVList Manager EPG schedule and auto-tracking screen" loading="lazy">
+            <figcaption>TVList Manager: Terrestrial/BS/CS program guide and rule-based show tracking</figcaption>
+          </figure>
+
+          <div class="tool-summary-card">
+            <strong>Key Features</strong>
+            <ul>
+              <li><strong>Week 1 vs. Week 2+ Shift Checks:</strong> Easily inspect premiere-only time slots and regular-week schedule shifts in one view.</li>
+              <li><strong>Auto-Search &amp; Tracking:</strong> Register genres (e.g., Anime) or keywords to automatically match and list upcoming broadcasts.</li>
+              <li><strong>Broadcast Filters &amp; Conflict Detection:</strong> Switch between terrestrial, BS, and CS channels and highlight overlapping recording times.</li>
+            </ul>
+          </div>
+
+          <div class="callout-box amber">
+            <strong>Biggest Hurdle: Sourcing Program Guide Data</strong>
+            The hardest part was figuring out <strong>how to obtain EPG data without direct access to official broadcast feeds</strong>. Combining community XMLTV drag-and-drop, API fetches, and weekly guide scraping eventually made it practical for daily use.
+          </div>
+
+          <!-- 3. Creating_YouTube_subtitles -->
+          <h2 id="youtube-subtitles">3. Creating_YouTube_subtitles: High-Accuracy Bilingual YouTube Subtitles</h2>
+          <p>A Python (CustomTkinter) desktop tool built to generate <strong>more accurate transcriptions than YouTube's auto-captions</strong> and output <strong>bilingual subtitles (original + translated)</strong> effortlessly.</p>
+
+          <figure class="article-figure">
+            <img src="image/Creating_YouTube_subtitlesSS.jpg" alt="YouTube multilingual subtitle generator GUI" loading="lazy">
+            <figcaption>Creating_YouTube_subtitles: Drop video or SBV files to transcribe, translate, and export VTT/SRT</figcaption>
+          </figure>
+
+          <div class="tool-summary-card">
+            <strong>Key Features</strong>
+            <ul>
+              <li><strong>Fast GPU Transcription + Silence Removal:</strong> Combines <code>faster-whisper</code> (CUDA) with Silero VAD to reduce hallucinations during silent segments.</li>
+              <li><strong>Context-Aware Local LLM Translation:</strong> Connects to LM Studio (OpenAI-compatible API) for context-aware translation and Japanese typo correction.</li>
+              <li><strong>YouTube-Optimized Output:</strong> Exports original, translated, or dual-language SRT / WebVTT (<code>.vtt</code>), including <code>line:70%</code> positioning so captions do not overlap the YouTube seek bar.</li>
+              <li><strong>YouTube Studio Workflow:</strong> Drop a timing-adjusted <code>.sbv</code> file from YouTube Studio to re-export it as a positioned <code>.vtt</code>.</li>
+            </ul>
+          </div>
+
+          <div class="callout-box purple">
+            <strong>Note on Testing Scope</strong>
+            Since this tool was originally built for <strong>Shorts and clip videos</strong>, stability on long-form videos (tens of minutes to hours) has not been tested yet. For short videos, GPU acceleration makes transcription through translation very smooth.
+          </div>
+
+          <!-- Summary -->
+          <h2 id="summary">Summary: The Joy of Building Small Tools for Yourself</h2>
+          <p>None of these three tools have the polish or exhaustive error handling of a public release—they are strictly personal utilities.</p>
+          <p>Still, being able to tailor a tool directly to your own PC environment (local LLMs and GPUs) and daily workflow is one of the best parts of indie development.</p>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-info">
+        <p class="footer-title">SecreAI &amp; Tools</p>
+        <p class="footer-sub">Developed &amp; Maintained by amachi</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about-en.html">About</a>
+        <a href="contact-en.html">Contact</a>
+        <a href="privacy-en.html">Privacy Policy</a>
+        <a href="disclaimer-en.html">Disclaimer</a>
+      </div>
+      <div class="footer-copy">
+        <p>&copy; 2026 amachi. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

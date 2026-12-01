@@ -703,38 +703,48 @@
     <div class="container">
       <div class="section-header">
         <div class="section-badge">Tech Articles &amp; Columns</div>
-        <h2 class="section-title">技術記事・開発コラム</h2>
-        <p class="section-subtitle">ローカルLLMやAIエージェントを活用した開発ノウハウ・コスト削減手法を紹介しています。</p>
+        <h2 class="section-title" data-i18n="articles_title">技術記事・開発コラム</h2>
+        <p class="section-subtitle" data-i18n="articles_subtitle">ローカルLLMやAIエージェントを活用した開発ノウハウ・コスト削減手法を紹介しています。</p>
       </div>
       <div class="tools-grid">
         <article class="tool-card">
           <div class="tool-card-header">
-            <span class="tool-badge">コスト削減 / MCP</span>
+            <span class="tool-badge" data-i18n="art_mcp_badge">コスト削減 / MCP</span>
           </div>
-          <h3 class="tool-title">Antigravity × ローカルAI（MCPサーバー）でコストダウンする方法</h3>
-          <p class="tool-desc">ログ解析やコード検索などの大量テキスト処理をローカルLLM（Gemma 4 12B / LM Studio）に任せ、クラウドAIのトークン消費を約40〜70%抑えるハイブリッド開発手法と設定方法を解説します。</p>
+          <h3 class="tool-title" data-i18n="art_mcp_title">Antigravity × ローカルAI（MCPサーバー）でコストダウンする方法</h3>
+          <p class="tool-desc" data-i18n="art_mcp_desc">ログ解析やコード検索などの大量テキスト処理をローカルLLM（Gemma 4 12B / LM Studio）に任せ、クラウドAIのトークン消費を約40〜70%抑えるハイブリッド開発手法と設定方法を解説します。</p>
           <div class="tool-actions">
-            <a href="article-antigravity-local-ai-mcp.html" class="btn btn-primary">記事を読む</a>
+            <a id="link-art-mcp" href="article-antigravity-local-ai-mcp.html" class="btn btn-primary" data-i18n="art_read_btn">記事を読む</a>
           </div>
         </article>
         <article class="tool-card">
           <div class="tool-card-header">
-            <span class="tool-badge">個人開発 / ミニツール</span>
+            <span class="tool-badge" data-i18n="art_board_badge">コスト削減 / MCPアプリ</span>
           </div>
-          <h3 class="tool-title">個人利用のために作ったミニツール3選（AI Meeting / TVList / YouTube多言語字幕）</h3>
-          <p class="tool-desc">ローカルAI同士の自動会議ツール、番組編成期の録画重複チェック拡張機能、YouTube用二言語字幕ジェネレーターの開発メモを紹介します。</p>
+          <h3 class="tool-title" data-i18n="art_board_title">MCPアプリ「ボード（ローカルAIスペース）」でコピペ画像・長文のトークン消費を抑える</h3>
+          <p class="tool-desc" data-i18n="art_board_desc">MCPサーバーでは防げないチャット欄へのコピペ画像や長文を「ボード」に貼り付け、「ボード」キーワードでローカルAIに前処理させてからクラウドAIへ渡す仕組みを紹介します。</p>
           <div class="tool-actions">
-            <a href="article-personal-mini-tools.html" class="btn btn-primary">記事を読む</a>
+            <a id="link-art-board" href="article-mcp-app-board.html" class="btn btn-primary" data-i18n="art_read_btn">記事を読む</a>
           </div>
         </article>
         <article class="tool-card">
           <div class="tool-card-header">
-            <span class="tool-badge">開発記録 / ETS2・ATS</span>
+            <span class="tool-badge" data-i18n="art_mini_badge">個人開発 / ミニツール</span>
           </div>
-          <h3 class="tool-title">ETS2 / ATS の走行位置をリアルタイムで Google マップに表示する「ETS2toGoogleMAP」開発記録</h3>
-          <p class="tool-desc">Geminiへの最初の質問から、キャプチャ・解析DB・表示の3プロセス設計、アイスランドDLCでの試作、縮尺変動の壁、今後の全マップ対応展望までをまとめた開発記録です。</p>
+          <h3 class="tool-title" data-i18n="art_mini_title">個人利用のために作ったミニツール3選（AI Meeting / TVList / YouTube多言語字幕）</h3>
+          <p class="tool-desc" data-i18n="art_mini_desc">ローカルAI同士の自動会議ツール、番組編成期の録画重複チェック拡張機能、YouTube用二言語字幕ジェネレーターの開発メモを紹介します。</p>
           <div class="tool-actions">
-            <a href="article-ets2-to-google-map.html" class="btn btn-primary">記事を読む</a>
+            <a id="link-art-mini" href="article-personal-mini-tools.html" class="btn btn-primary" data-i18n="art_read_btn">記事を読む</a>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div class="tool-card-header">
+            <span class="tool-badge" data-i18n="art_ets2_badge">開発記録 / ETS2・ATS</span>
+          </div>
+          <h3 class="tool-title" data-i18n="art_ets2_title">ETS2 / ATS の走行位置をリアルタイムで Google マップに表示する「ETS2toGoogleMAP」開発記録</h3>
+          <p class="tool-desc" data-i18n="art_ets2_desc">Geminiへの最初の質問から、キャプチャ・解析DB・表示の3プロセス設計、アイスランドDLCでの試作、縮尺変動の壁、今後の全マップ対応展望までをまとめた開発記録です。</p>
+          <div class="tool-actions">
+            <a id="link-art-ets2" href="article-ets2-to-google-map.html" class="btn btn-primary" data-i18n="art_read_btn">記事を読む</a>
           </div>
         </article>
       </div>

@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Cut Development Costs with Antigravity × Local AI (MCP Server) | SecreAI &amp; Tools</title>
+  <meta name="description" content="Learn how to integrate a local LLM (Gemma 4 12B / LM Studio) as an MCP server in Antigravity to cut cloud AI token consumption by 40-70%, with setup examples and prompts.">
+  <link rel="canonical" href="https://amachi-tools.win/article-antigravity-local-ai-mcp-en.html">
+  <link rel="alternate" hreflang="ja" href="https://amachi-tools.win/article-antigravity-local-ai-mcp.html">
+  <link rel="alternate" hreflang="en" href="https://amachi-tools.win/article-antigravity-local-ai-mcp-en.html">
+  <link rel="alternate" hreflang="x-default" href="https://amachi-tools.win/article-antigravity-local-ai-mcp.html">
+  <link rel="icon" href="image/SecreAIicon1.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7695104877965082" crossorigin="anonymous"></script>
+  <style>
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .article-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+    .toc-box {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin: 24px 0 32px;
+    }
+    .toc-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+    .toc-list {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 6px;
+    }
+    .toc-list a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .toc-list a:hover {
+      text-decoration: underline;
+    }
+    .pros-cons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin: 20px 0 28px;
+    }
+    .pc-card {
+      border-radius: var(--radius-md);
+      padding: 20px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .pc-card.pros {
+      border-top: 4px solid var(--accent-green);
+      background: var(--accent-green-light);
+    }
+    .pc-card.cons {
+      border-top: 4px solid var(--accent-amber);
+      background: var(--accent-amber-light);
+    }
+    .pc-card h3 {
+      margin-top: 0;
+      margin-bottom: 12px;
+      font-size: 1.08rem;
+      color: var(--text-main);
+    }
+    .pc-card ul {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+    }
+    .callout-box {
+      border-left: 4px solid var(--primary);
+      background: var(--primary-light);
+      padding: 16px 20px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 20px 0;
+    }
+    .callout-box.purple {
+      border-left-color: #7c3aed;
+      background: #f5f3ff;
+    }
+    .callout-box strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+    .architecture-flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+    .flow-step {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+    .flow-step-num {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .flow-step h4 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+    .flow-step p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      margin: 14px 0 22px;
+    }
+    .bonus-section {
+      margin-top: 40px;
+      padding: 24px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      border: 1px solid var(--border);
+    }
+    .bonus-badge {
+      display: inline-block;
+      background: var(--accent-purple);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .article-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 0.92rem;
+    }
+    .article-table th,
+    .article-table td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .article-table th {
+      background: var(--bg-body);
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .article-figure {
+      margin: 22px 0 28px;
+      text-align: center;
+    }
+    .article-figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .article-figure figcaption {
+      margin-top: 8px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+    .code-details {
+      margin: 14px 0 22px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-body);
+    }
+    .code-details summary {
+      padding: 12px 16px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--primary);
+      user-select: none;
+    }
+    .code-details summary:hover {
+      background: var(--primary-light);
+    }
+    .code-details .code-block {
+      margin: 0;
+      border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+      border-left: none;
+      border-right: none;
+      border-bottom: none;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <img src="image/SecreAIicon1.png" alt="SecreAI Icon" class="nav-logo-img">
+        <span><span class="logo-accent">SecreAI</span> &amp; Tools</span>
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html">Home</a>
+        <a href="index.html#tools">Tools</a>
+        <a href="index.html#articles" class="nav-active">Articles</a>
+        <a href="about-en.html">About</a>
+        <a href="contact-en.html">Contact</a>
+        <div class="lang-switcher">
+          <button id="lang-btn" class="lang-btn" aria-label="Switch Language">
+            <span class="lang-code">EN / JA</span>
+            <span id="current-lang-text">日本語</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-breadcrumb">
+    <div class="container">
+      <ul class="breadcrumb-list">
+        <li><a href="index.html">Home</a></li>
+        <li><span>/</span></li>
+        <li><a href="index.html#articles">Articles</a></li>
+        <li><span>/</span></li>
+        <li style="color: var(--text-main); font-weight: 600;">Antigravity × Local AI (MCP Server)</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="page-hero-compact">
+    <div class="container">
+      <div class="section-badge">Tech Article / Cost Optimization</div>
+      <h1 class="page-hero-title">How to Cut Development Costs with Antigravity × Local AI (MCP Server)</h1>
+      <p class="page-hero-subtitle">A practical guide to offloading heavy text tasks—such as log analysis and code search—to a local LLM so you can dramatically reduce cloud AI token consumption.</p>
+      <div class="article-meta">
+        <span class="article-tag">Antigravity</span>
+        <span class="article-tag">MCP Server</span>
+        <span class="article-tag">LM Studio / Gemma 4</span>
+        <span>Published: November 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section legal-section">
+    <div class="container">
+      <div class="legal-card">
+        <div class="legal-content">
+
+          <p>AI coding agents like Antigravity are powerful, but feeding large repositories or long log files directly into a cloud AI causes <strong>input tokens (context) to snowball, rapidly burning through API budgets or plan quotas</strong>.</p>
+
+          <div class="callout-box purple">
+            <strong>How Much Does It Cost Even for Solo Developers? (Gemini Example)</strong>
+            Once you start coding seriously with AI, a standard <strong>Google AI Pro plan (~$19.99/month)</strong> quota runs out quickly. Developing without constant interruptions often requires upgrading to an <strong>Ultra plan ($99.99+/month)</strong> or paying hundreds of dollars a month in pay-as-you-go API usage.
+          </div>
+
+          <p>A practical solution is a <strong>hybrid setup that integrates a local AI (such as LM Studio) as an MCP server inside Antigravity</strong> to split the workload. Below are the pros and cons, the actual architecture, and how to let Antigravity set it up for you.</p>
+
+          <div class="toc-box">
+            <div class="toc-title">Table of Contents</div>
+            <ol class="toc-list">
+              <li><a href="#pros-cons">Pros, Cons &amp; Token Savings of Using Local AI</a></li>
+              <li><a href="#hybrid-architecture">How It Works: Splitting Tasks via an MCP Server</a></li>
+              <li><a href="#setup-guide">Setup Details &amp; Letting Antigravity Build It</a></li>
+              <li><a href="#bonus-gemma4">Bonus 1: Why I Use Gemma 4 12B</a></li>
+              <li><a href="#bonus-aimeeting">Bonus 2: AI Meeting as an MCP Server</a></li>
+            </ol>
+          </div>
+
+          <h2 id="pros-cons">1. Pros &amp; Cons of Using Local AI</h2>
+          <p>Rather than trying to run everything locally, the key is understanding what local LLMs are good at and where cloud AI still shines.</p>
+
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <h3>Pros: Routine Work for Just Electricity</h3>
+              <ul>
+                <li><strong>Major Running Cost Reduction:</strong> Log analysis, file search, summarization, text extraction, and commit message generation run locally for only the cost of electricity.</li>
+                <li><strong>40%–70% Token Savings:</strong> Instead of sending entire source files or thousands of log lines to the cloud, the local AI extracts only the relevant lines and summary, cutting <strong>overall token usage by roughly 40% to 70%</strong>.</li>
+                <li><strong>Privacy &amp; Peace of Mind:</strong> Preprocessing stays on your machine, reducing how often full files leave your local environment.</li>
+              </ul>
+            </div>
+            <div class="pc-card cons">
+              <h3>Cons: GPU Hardware &amp; Inference Latency</h3>
+              <ul>
+                <li><strong>High Hardware Requirements (GPU/VRAM):</strong> Running models at practical speed and quality requires sufficient VRAM and GPU power, which can mean a steep upfront investment given GPU prices.</li>
+                <li><strong>Longer Response Times:</strong> Compared to fast cloud APIs, local inference takes longer per call, increasing total wall-clock time.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout-box">
+            <strong>Why Does It Save 40%–70% of Tokens?</strong>
+            In typical AI coding, most tokens are spent during <strong>preprocessing</strong>—finding relevant files, reading full error logs, and inspecting diffs. Offloading those steps to a local AI so the cloud AI only receives a few dozen extracted lines or a concise root-cause summary keeps input tokens to a minimum.
+          </div>
+
+          <h2 id="hybrid-architecture">2. How It Works: Splitting Tasks via an MCP Server</h2>
+          <p>The key is <strong>not forcing the local AI to do everything, but exposing it as an MCP (Model Context Protocol) server</strong>.</p>
+          <p>Asking a local AI to handle complex architecture or multi-file edits on its own often leads to accuracy issues. When wrapped as an MCP server, <strong>Antigravity (cloud AI) acts as the orchestrator and calls the local AI only when needed</strong>.</p>
+
+          <div class="architecture-flow">
+            <div class="flow-step">
+              <span class="flow-step-num">STEP 1</span>
+              <h4>Antigravity Requests</h4>
+              <p>Calls an MCP tool such as "find the cause in this log" or "extract initialization logic from this file."</p>
+            </div>
+            <div class="flow-step">
+              <span class="flow-step-num">STEP 2</span>
+              <h4>Local AI Preprocesses</h4>
+              <p>The model on LM Studio reads the full file or <code>git diff</code> and extracts only the relevant information.</p>
+            </div>
+            <div class="flow-step">
+              <span class="flow-step-num">STEP 3</span>
+              <h4>Cloud AI Decides &amp; Edits</h4>
+              <p>Using the minimal extracted result, the cloud AI performs high-level reasoning and edits the code.</p>
+            </div>
+          </div>
+
+          <figure class="article-figure">
+            <img src="image/GemmaRUN.jpg" alt="Antigravity calling the gemma_code_search MCP tool to extract HTML structure using a local AI" loading="lazy">
+            <figcaption>Antigravity calling the <code>gemma_code_search</code> MCP tool to let the local AI extract HTML structure</figcaption>
+          </figure>
+
+          <p>A single MCP tool (e.g., <code>gemma_code_search</code>) can automatically switch behavior depending on the task:</p>
+          <table class="article-table">
+            <thead>
+              <tr>
+                <th>Mode</th>
+                <th>What Local AI Does</th>
+                <th>Benefit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Code Search &amp; Extraction</strong></td>
+                <td>Extracts only specific functions or logic from a target file</td>
+                <td>Avoids sending entire source files to the cloud</td>
+              </tr>
+              <tr>
+                <td><strong>Log Analysis</strong></td>
+                <td>Summarizes root causes and fixes from stack traces</td>
+                <td>Prevents token spikes from thousands of log lines</td>
+              </tr>
+              <tr>
+                <td><strong>Refactoring &amp; Docs</strong></td>
+                <td>Cleans up functions and generates docstrings/comments</td>
+                <td>Completes routine documentation for just electricity</td>
+              </tr>
+              <tr>
+                <td><strong>Commit Messages</strong></td>
+                <td>Reads <code>git diff</code> and drafts a concise summary</td>
+                <td>Saves cloud quota on every commit</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2 id="setup-guide">3. Setup Details &amp; Letting Antigravity Build It</h2>
+          <p>"MCP server" and "local LLM" might sound intimidating, but the setup itself is straightforward.</p>
+
+          <h3>Prerequisite: Install LM Studio (or Ollama)</h3>
+          <p>You need <strong>LM Studio</strong> or <strong>Ollama</strong> as the runtime for your local AI. Even on Windows, LM Studio provides a clean GUI installer—download a model such as "Gemma 4 12B" inside the app and click <strong>"Start Server"</strong> once to launch a local OpenAI-compatible API at <code>http://localhost:1234/v1</code>.</p>
+
+          <figure class="article-figure">
+            <img src="image/LMStudio.jpg" alt="LM Studio on Windows running Gemma 4 12B as a local server" loading="lazy">
+            <figcaption>LM Studio on Windows: load Gemma 4 12B (7.54 GB) and start the local server via GUI</figcaption>
+          </figure>
+
+          <h3>Files &amp; Locations (Windows Example)</h3>
+          <table class="article-table">
+            <thead>
+              <tr>
+                <th>Role</th>
+                <th>Example Path (Windows)</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. MCP Server Script</strong></td>
+                <td>Any folder (e.g., <code>D:\mcp-servers\lms-code-searcher\server.py</code>)</td>
+                <td>Python script that reads files or <code>git diff</code> and sends them to LM Studio's local API.</td>
+              </tr>
+              <tr>
+                <td><strong>2. MCP Config</strong></td>
+                <td><code>C:\Users\&lt;Username&gt;\.gemini\antigravity\mcp_config.json</code></td>
+                <td>Registers the command Antigravity uses to launch the MCP server.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Global Rules</strong></td>
+                <td><code>C:\Users\&lt;Username&gt;\.gemini\GEMINI.md</code></td>
+                <td>Instructs Antigravity to call the local MCP tool first before reading full files.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p><strong>1. Sample <code>server.py</code></strong> (install dependencies first with <code>pip install mcp openai</code>):</p>
+          <details class="code-details">
+            <summary>Show sample server.py (click to expand)</summary>
+            <pre class="code-block"><code>import os
+import subprocess
+from mcp.server.fastmcp import FastMCP
+from openai import OpenAI
+
+mcp = FastMCP("lms-code-searcher")
+client = OpenAI(base_url="http://localhost:1234/v1", api_key="lm-studio")
+MODEL_NAME = "gemma-4-12b-it-ud"  # Model ID loaded in LM Studio
+
+@mcp.tool()
+def gemma_code_search(filePath: str, instruction: str) -&gt; str:
+    """Run code extraction, log analysis, or git diff summary via local LLM (LM Studio)."""
+    if filePath.lower() in ("git", "diff"):
+        res = subprocess.run(["git", "diff"], capture_output=True, text=True, encoding="utf-8", errors="replace")
+        content = res.stdout[:24000] if res.stdout else "No diff found."
+        system_prompt = "You are an experienced developer. Summarize the git diff into a concise commit message."
+    else:
+        if not os.path.exists(filePath):
+            return f"File not found: {filePath}"
+        with open(filePath, "r", encoding="utf-8", errors="replace") as f:
+            content = f.read()[:30000]
+        if filePath.endswith(".log") or any(k in instruction.lower() for k in ("error", "log")):
+            system_prompt = "You are a debugging expert. Identify the root cause from the log and suggest a concise fix."
+        else:
+            system_prompt = "You are a code analysis assistant. Extract only the requested code block and reason; avoid printing the full file."
+
+    response = client.chat.completions.create(
+        model=MODEL_NAME,
+        messages=[
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": f"[Instruction]\n{instruction}\n\n[Target Data]\n{content}"}
+        ],
+        temperature=0.2,
+    )
+    return response.choices[0].message.content
+
+if __name__ == "__main__":
+    mcp.run()</code></pre>
+          </details>
+
+          <p><strong>2. Sample <code>mcp_config.json</code>:</strong></p>
+          <pre class="code-block"><code>{
+  "mcpServers": {
+    "lms-code-searcher": {
+      "command": "python",
+      "args": [
+        "D:\\mcp-servers\\lms-code-searcher\\server.py"
+      ]
+    }
+  }
+}</code></pre>
+
+          <p><strong>3. Sample <code>GEMINI.md</code> (Global Rules):</strong></p>
+          <pre class="code-block"><code># Local AI (gemma_code_search) Priority Rules
+
+1. When performing code search/extraction, log analysis, refactoring, or commit message generation,
+   always call the MCP tool `gemma_code_search` FIRST instead of reading the full file in cloud AI.
+2. Base your edits and decisions only on the extracted/analyzed result returned by `gemma_code_search`.
+3. Only read the relevant lines directly if the local AI output is insufficient.</code></pre>
+
+          <h3>You Can Let Antigravity Build Everything for You</h3>
+          <p>Once LM Studio is running, <strong>you do not need to write any of these files yourself</strong>. You can simply ask Antigravity to create the Python MCP server, register it in <code>mcp_config.json</code>, and draft the global rules:</p>
+
+          <pre class="code-block"><code>Using the local LLM running on LM Studio (http://localhost:1234/v1),
+please create a Python MCP server and register it in Antigravity's mcp_config.json with these features:
+
+1. Extract only the code blocks matching an instruction from a given file path
+2. Summarize root causes and fixes when given a log file
+3. Run git diff and generate a commit message when given "git"
+
+Also draft a global rule so this MCP tool is used first.</code></pre>
+
+          <div class="bonus-section" id="bonus-gemma4">
+            <span class="bonus-badge">Bonus 1</span>
+            <h2>Why I Use Gemma 4 12B</h2>
+            <p>Among many local models, I run <strong>Gemma 4 12B</strong> as my always-on assistant for four main reasons:</p>
+            <ul>
+              <li><strong>Reliable Instruction Following:</strong> Even though it is not strictly a coding-only model, it follows instructions accurately without breaking output formats.</li>
+              <li><strong>Great All-Rounder:</strong> Handles search, summarization, log analysis, and commit messages consistently.</li>
+              <li><strong>Balanced Size:</strong> 12B fits my GPU VRAM well, offering a good balance of speed and quality.</li>
+              <li><strong>Lighter Options Available:</strong> If 12B is too heavy for your GPU, Gemma 4 also offers lighter <strong>E4B</strong> and <strong>E2B</strong> variants.</li>
+            </ul>
+          </div>
+
+          <div class="bonus-section" id="bonus-aimeeting">
+            <span class="bonus-badge">Bonus 2 (Column)</span>
+            <h2>AI Meeting as an MCP Server</h2>
+            <p>As another local AI application, you can also expose <strong>"AI Meeting" (automated multi-persona discussions)</strong> as an MCP tool—letting multiple local AI personas debate a design or bug-triage strategy and returning only the final conclusion to Antigravity.</p>
+          </div>
+
+          <div class="callout-box">
+            <strong>Related: Saving Tokens on Pasted Images &amp; Long Text</strong>
+            Even with an MCP server, screenshots or long text pasted directly into chat still go straight to the cloud AI. To cover that gap, see <a href="article-mcp-app-board-en.html">Saving Tokens on Pasted Images &amp; Long Text with the MCP App "Board (Local AI Space)"</a>.
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-info">
+        <p class="footer-title">SecreAI &amp; Tools</p>
+        <p class="footer-sub">Developed &amp; Maintained by amachi</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about-en.html">About</a>
+        <a href="contact-en.html">Contact</a>
+        <a href="privacy-en.html">Privacy Policy</a>
+        <a href="disclaimer-en.html">Disclaimer</a>
+      </div>
+      <div class="footer-copy">
+        <p>&copy; 2026 amachi. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

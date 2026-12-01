@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCPアプリ「ボード（ローカルAIスペース）」でコピペ画像・長文のトークン消費を抑える | SecreAI &amp; Tools</title>
+  <meta name="description" content="MCPサーバーではカバーできないチャット欄へのコピペ画像や長文テキストのトークン消費を抑える、MCPアプリ「ボード（ローカルAIスペース）」の仕組みと使い方を紹介します。">
+  <link rel="canonical" href="https://amachi-tools.win/article-mcp-app-board.html">
+  <link rel="alternate" hreflang="ja" href="https://amachi-tools.win/article-mcp-app-board.html">
+  <link rel="alternate" hreflang="en" href="https://amachi-tools.win/article-mcp-app-board-en.html">
+  <link rel="alternate" hreflang="x-default" href="https://amachi-tools.win/article-mcp-app-board.html">
+  <link rel="icon" href="image/SecreAIicon1.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7695104877965082" crossorigin="anonymous"></script>
+  <style>
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .article-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+    .toc-box {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin: 24px 0 32px;
+    }
+    .toc-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+    .toc-list {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 6px;
+    }
+    .toc-list a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .toc-list a:hover {
+      text-decoration: underline;
+    }
+    .callout-box {
+      border-left: 4px solid var(--primary);
+      background: var(--primary-light);
+      padding: 16px 20px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 20px 0;
+    }
+    .callout-box.purple {
+      border-left-color: #7c3aed;
+      background: #f5f3ff;
+    }
+    .callout-box strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+    .architecture-flow {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin: 24px 0;
+      display: grid;
+      gap: 14px;
+    }
+    .flow-step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+    .flow-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .article-figure {
+      margin: 20px 0 28px;
+      text-align: center;
+    }
+    .article-figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .article-figure figcaption {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      font-family: Consolas, Monaco, 'Courier New', monospace;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 16px 0 24px;
+      border: 1px solid #1e293b;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <img src="image/SecreAIicon1.png" alt="SecreAI Icon" class="nav-logo-img">
+        <span><span class="logo-accent">SecreAI</span> &amp; Tools</span>
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html">トップページ</a>
+        <a href="index.html#tools">公開ツール一覧</a>
+        <a href="index.html#articles" class="nav-active">記事・コラム</a>
+        <a href="about.html">運営者情報</a>
+        <a href="contact.html">お問い合わせ</a>
+        <div class="lang-switcher">
+          <button id="lang-btn" class="lang-btn" aria-label="Switch Language">
+            <span class="lang-code">JA / EN</span>
+            <span id="current-lang-text">English</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-breadcrumb">
+    <div class="container">
+      <ul class="breadcrumb-list">
+        <li><a href="index.html">トップ</a></li>
+        <li><span>/</span></li>
+        <li><a href="index.html#articles">記事・コラム</a></li>
+        <li><span>/</span></li>
+        <li style="color: var(--text-main); font-weight: 600;">MCPアプリ「ボード（ローカルAIスペース）」</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="page-hero-compact">
+    <div class="container">
+      <div class="section-badge">Tech Article / MCP App</div>
+      <h1 class="page-hero-title">MCPアプリ「ボード（ローカルAIスペース）」でコピペ画像・長文のトークン消費を抑える</h1>
+      <p class="page-hero-subtitle">MCPサーバーのトークン節約が効かない「チャット欄への直接コピペ画像や長文」をローカルAIで前処理し、クラウドAIへ最小限の情報だけを渡す専用作業スペースを紹介します。</p>
+      <div class="article-meta">
+        <span class="article-tag">Antigravity</span>
+        <span class="article-tag">MCPアプリ</span>
+        <span class="article-tag">ローカルAI</span>
+        <span class="article-tag">コスト削減</span>
+        <span>公開日: 2026年12月</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section legal-section">
+    <div class="container">
+      <div class="legal-card">
+        <div class="legal-content">
+
+          <p>これまでの記事（<a href="article-antigravity-local-ai-mcp.html">Antigravity × ローカルAI（MCPサーバー）で開発コストを劇的に下げる方法</a>）では、コード検索やログ解析などの大量テキスト処理をローカルLLMに任せることで、クラウドAIのトークン消費を抑える手法を紹介しました。</p>
+
+          <div class="callout-box purple">
+            <strong>MCPサーバーだけでは防げない「コピペ」のトークン消費</strong>
+            MCPサーバーでファイル読み込みや検索のトークンを節約していても、<strong>チャット欄に直接貼り付けたスクリーンショット画像や長文テキストにはMCPサーバーの節約が適用されません</strong>。そのままクラウドAIへ送信されるため、画像や長文を貼るたびにトークンを消費してしまいます。
+          </div>
+
+          <p>この抜け穴をカバーするための専用作業スペースとして用意したのが、Antigravityのサイドペインで動作するMCPアプリ<strong>「ボード（ローカルAIスペース）」</strong>です。</p>
+
+          <div class="toc-box">
+            <div class="toc-title">この記事の目次</div>
+            <ol class="toc-list">
+              <li><a href="#what-is-board">MCPアプリ「ボード（ローカルAIスペース）」とは</a></li>
+              <li><a href="#how-it-works">使い方と動作の流れ（クラウドAIがローカルAIに指示）</a></li>
+              <li><a href="#how-to-build">Antigravityに指示を出すだけで作れる！おすすめの依頼方法</a></li>
+              <li><a href="#summary">まとめ：ファイルはMCPサーバー、コピペは「ボード」で隙なく節約</a></li>
+            </ol>
+          </div>
+
+          <h2 id="what-is-board">1. MCPアプリ「ボード（ローカルAIスペース）」とは</h2>
+          <p>「ボード」は、チャット欄に直接貼り付ける代わりに、画像・PDF・長文テキスト・URLなどを一時的に置いておける<strong>ローカルAI専用の作業スペース</strong>です。Antigravityの右側サイドペインに常駐させて使います。</p>
+
+          <div class="callout-box">
+            <strong>ファイル保存や一時ファイルの管理が不要に</strong>
+            従来のMCPサーバーでも、スクリーンショットや長文テキストを一度ローカルファイルとして保存してから読み込ませれば、同じようにローカルAIで前処理すること自体は可能でした。しかし、毎回ファイルに名前を付けて保存したり、使い終わった一時ファイルを後から整理・削除したりする手間がかかります。<br>
+            「ボード」ならファイルに保存せずそのまま <code>Ctrl + V</code> で貼り付けるだけで完結するため、作業の手間が減り、不要な一時ファイルが散らからずファイル管理も格段に楽になります。
+          </div>
+
+          <figure class="article-figure">
+            <img src="image/MCPapp.jpg" alt="Antigravityのサイドペインに表示されたMCPアプリ「ボード（ローカルAIスペース）」の画面">
+            <figcaption>右側サイドペインに開いたMCPアプリ「ボード（ローカルAIスペース）」の画面</figcaption>
+          </figure>
+
+          <p>画面内には以下の機能が備わっており、単なる一時置き場としてだけでなく、ローカルAI単体での下ごしらえにも使えます。</p>
+          <ul>
+            <li><strong>入力エリア（貼り付け・ドロップ対応）：</strong><code>Ctrl + V</code> で画面キャプチャ・文章・URLを貼り付けられるほか、画像・PDF・テキストファイルのドラッグ＆ドロップやファイル選択に対応しています。</li>
+            <li><strong>文章・URL・メモ欄：</strong>テキストやURL（<code>https://...</code>）の貼り付け、補足指示の入力が可能です。</li>
+            <li><strong>プリセット＆カスタム指示：</strong>「文字起こし」「構成整理」「要約」「表に変換」「エラー抽出」「仕様整理」「カスタム」から選んで「ローカルAIで実行（Ctrl+Enter）」できます。</li>
+            <li><strong>出力結果・履歴・設定：</strong>解析結果のコピー、チャットへの送信、コンテキストへの添付が行えるほか、履歴確認や設定タブも備えています。</li>
+          </ul>
+
+          <h2 id="how-it-works">2. 使い方と動作の流れ（クラウドAIがローカルAIに指示）</h2>
+          <p>チャットと連携させたいときは、わざわざローカルAIへの細かい指示を自分で書かなくても、プロンプトに<strong>「ボード」</strong>というキーワードを入れるだけで連携できます。</p>
+
+          <div class="architecture-flow">
+            <div class="flow-step">
+              <div class="flow-num">1</div>
+              <div>
+                <strong>ボードにスクリーンショットや長文を貼り付ける</strong><br>
+                チャット欄ではなく、右側の「ボード（ローカルAIスペース）」に画像や長文テキストを貼り付けます。
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">2</div>
+              <div>
+                <strong>プロンプトに「ボード」というキーワードを入れて送信する</strong><br>
+                チャット欄で「ボードに貼った画面のエラー原因を教えて」「ボードの内容を踏まえて実装案を出して」のように、<strong>「ボード」</strong>を含めてクラウドAIに依頼します。
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">3</div>
+              <div>
+                <strong>クラウドAIが「ローカルAIへの作業内容」を決定する</strong><br>
+                依頼を受け取ったクラウドAIは、その目的に合わせて「ボードの入力から何を抽出・解析させるか」を自ら判断し、ローカルAIへ作業を指示します。
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">4</div>
+              <div>
+                <strong>ローカルAIの解析結果だけがクラウドAIに渡される</strong><br>
+                ボード上の画像や長文をローカルAIが解析し、整理・抽出された結果だけをクラウドAIへ返します。これにより、生の画像や長文をクラウドへ送ることなく本処理を進められます。
+              </div>
+            </div>
+          </div>
+
+          <div class="callout-box">
+            <strong>ポイント：ローカルAIへの作業内容はクラウドAIが決める</strong>
+            ユーザーは「ボードを見て〇〇して」と普段通りに頼むだけで済みます。いま必要なのが「エラー箇所の文字起こし」なのか「仕様の要約」なのかはクラウドAIが判断してローカルAIに指示するため、手間をかけずにトークンを節約できます。
+          </div>
+
+          <h2 id="how-to-build">3. Antigravityに指示を出すだけで作れる！おすすめの依頼方法</h2>
+          <p>この「ボード（ローカルAIスペース）」は、MCPアプリのUIからMCPサーバーの実装、キーワード連携用のスキル設定まで、<strong>自分で一からコードを書かなくてもAntigravityに日本語で指示を出すだけでまとめて構築・プラグイン化</strong>できます。</p>
+
+          <h3>指示を出すときに伝えるべき4つのポイント</h3>
+          <ul>
+            <li><strong>目的：</strong>チャットへのコピペ画像や長文をローカルAIで前処理して、クラウドAIのトークンを節約したいことを伝える。</li>
+            <li><strong>UIの要件：</strong>サイドペインに表示するMCPアプリとして、<code>Ctrl + V</code> やドラッグ＆ドロップで画像・テキストを貼り付けられるように指定する。</li>
+            <li><strong>連携の仕組み：</strong>プロンプトに「ボード」と入れたら、クラウドAIがローカルAIへの解析内容を決めて呼び出すようにする（スキル定義の作成も含める）。</li>
+            <li><strong>ローカルAI環境：</strong>LM StudioのURL（例：<code>http://localhost:1234/v1</code>）や、使用しているモデル名（画像も扱う場合はVLM対応モデルなど）を明記する。</li>
+          </ul>
+
+          <h3>そのまま使える指示（プロンプト）の具体例</h3>
+          <p>上記の4点を盛り込んで、次のようにAntigravityへ依頼するのがおすすめです。</p>
+
+          <pre class="code-block">Antigravityのサイドペインで動くMCPアプリ「ボード（ローカルAIスペース）」をプラグインとして作成してください。
+
+【目的】
+チャット欄に直接コピペしたスクリーンショット画像や長文テキストはMCPサーバーのトークン節約が効かないため、一時置き場兼ローカルAIでの前処理スペースを作りたいです。
+
+【UIの要件】
+・Ctrl+Vやドラッグ＆ドロップで画像・PDF・長文テキスト・URLを貼り付けられること
+・プリセットボタン（文字起こし、要約、エラー抽出など）やカスタム指示でローカルAI単体でも実行できること
+
+【連携の仕組み（スキル作成も含む）】
+・チャットで「ボード」というキーワードを入れたら、クラウドAIがユーザーの依頼に合わせてローカルAIへの解析内容（抽出や要約など）を決め、ボードの入力をローカルAIに解析させて結果だけを受け取るスキルも作成してください。
+
+【ローカルAI環境】
+・LM Studio（http://localhost:1234/v1）のローカルモデル（例：Gemma 4 12B / 画像対応モデル）を使用します。</pre>
+
+          <div class="callout-box purple">
+            <strong>ワンポイント：最初はシンプルに作って段階的に育てる</strong>
+            最初から多機能にしすぎず、まずは最小限の貼り付け＋ローカルAI連携を作ってもらい、実際に使いながら「履歴タブを追加して」「プリセットボタンを増やして」のように段階的に追加指示を出すと失敗しにくくなります。
+          </div>
+
+          <h2 id="summary">4. まとめ：ファイルはMCPサーバー、コピペは「ボード」で隙なく節約</h2>
+          <p>ワークスペース内のファイル検索やログ解析は<strong>MCPサーバー</strong>に任せ、チャットに貼りがちなスクリーンショットや長文は<strong>MCPアプリ「ボード」</strong>で受けることで、クラウドAIのトークン消費をさらに隙なく抑えることができます。</p>
+
+          <p>MCPサーバー側の仕組みやローカルLLM（Gemma 4 / LM Studio）の運用については、<a href="article-antigravity-local-ai-mcp.html">Antigravity × ローカルAI（MCPサーバー）で開発コストを劇的に下げる方法</a>もあわせてご覧ください。</p>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-info">
+        <p class="footer-title">SecreAI &amp; Tools</p>
+        <p class="footer-sub">開発・運営：amachi | 無料AI・配信支援・便利ツール公式サイト</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">トップページ</a>
+        <a href="about.html">運営者情報</a>
+        <a href="contact.html">お問い合わせ</a>
+        <a href="privacy.html">プライバシーポリシー</a>
+        <a href="disclaimer.html">免責事項</a>
+      </div>
+      <div class="footer-copy">
+        <p>&copy; 2026 amachi. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+
+</html>

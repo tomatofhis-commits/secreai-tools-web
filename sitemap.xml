@@ -153,14 +153,58 @@
   <!-- Tech Articles -->
   <url>
     <loc>https://amachi-tools.win/article-antigravity-local-ai-mcp.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://amachi-tools.win/article-antigravity-local-ai-mcp.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amachi-tools.win/article-antigravity-local-ai-mcp-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amachi-tools.win/article-antigravity-local-ai-mcp.html" />
+  </url>
+  <url>
+    <loc>https://amachi-tools.win/article-antigravity-local-ai-mcp-en.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://amachi-tools.win/article-antigravity-local-ai-mcp.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amachi-tools.win/article-antigravity-local-ai-mcp-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amachi-tools.win/article-antigravity-local-ai-mcp.html" />
   </url>
   <url>
     <loc>https://amachi-tools.win/article-personal-mini-tools.html</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://amachi-tools.win/article-personal-mini-tools.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amachi-tools.win/article-personal-mini-tools-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amachi-tools.win/article-personal-mini-tools.html" />
+  </url>
+  <url>
+    <loc>https://amachi-tools.win/article-personal-mini-tools-en.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://amachi-tools.win/article-personal-mini-tools.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amachi-tools.win/article-personal-mini-tools-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amachi-tools.win/article-personal-mini-tools.html" />
   </url>
   <url>
     <loc>https://amachi-tools.win/article-ets2-to-google-map.html</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://amachi-tools.win/article-ets2-to-google-map.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amachi-tools.win/article-ets2-to-google-map-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amachi-tools.win/article-ets2-to-google-map.html" />
+  </url>
+  <url>
+    <loc>https://amachi-tools.win/article-ets2-to-google-map-en.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://amachi-tools.win/article-ets2-to-google-map.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amachi-tools.win/article-ets2-to-google-map-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amachi-tools.win/article-ets2-to-google-map.html" />
+  </url>
+  <url>
+    <loc>https://amachi-tools.win/article-mcp-app-board.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://amachi-tools.win/article-mcp-app-board.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amachi-tools.win/article-mcp-app-board-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amachi-tools.win/article-mcp-app-board.html" />
+  </url>
+  <url>
+    <loc>https://amachi-tools.win/article-mcp-app-board-en.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://amachi-tools.win/article-mcp-app-board.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amachi-tools.win/article-mcp-app-board-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amachi-tools.win/article-mcp-app-board.html" />
   </url>
 </urlset>

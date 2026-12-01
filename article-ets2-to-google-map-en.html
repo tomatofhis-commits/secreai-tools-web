@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Building "ETS2toGoogleMAP": Real-Time ETS2 / ATS Position on Google Maps | SecreAI &amp; Tools</title>
+  <meta name="description" content="Development log of ETS2toGoogleMAP, a project that maps your real-time Euro Truck Simulator 2 / American Truck Simulator driving position onto real-world Google Maps—from the first Gemini prompt to 3-process architecture, Iceland DLC prototyping, and multi-stage coordinate transforms.">
+  <link rel="canonical" href="https://amachi-tools.win/article-ets2-to-google-map-en.html">
+  <link rel="alternate" hreflang="ja" href="https://amachi-tools.win/article-ets2-to-google-map.html">
+  <link rel="alternate" hreflang="en" href="https://amachi-tools.win/article-ets2-to-google-map-en.html">
+  <link rel="alternate" hreflang="x-default" href="https://amachi-tools.win/article-ets2-to-google-map.html">
+  <link rel="icon" href="image/SecreAIicon1.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7695104877965082" crossorigin="anonymous"></script>
+  <style>
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .article-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+    .toc-box {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin: 24px 0 32px;
+    }
+    .toc-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+    .toc-list {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 6px;
+    }
+    .toc-list a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .toc-list a:hover {
+      text-decoration: underline;
+    }
+    .callout-box {
+      border-left: 4px solid var(--primary);
+      background: var(--primary-light);
+      padding: 16px 20px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 20px 0;
+    }
+    .callout-box.amber {
+      border-left-color: var(--accent-amber);
+      background: var(--accent-amber-light);
+    }
+    .callout-box.purple {
+      border-left-color: var(--accent-purple);
+      background: var(--accent-purple-light);
+    }
+    .callout-box strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+    .article-figure {
+      margin: 22px 0 28px;
+      padding: 16px;
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+    .article-figure img {
+      max-width: min(100%, 760px);
+      height: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .article-figure figcaption {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .tool-summary-card {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      margin: 18px 0 24px;
+    }
+    .tool-summary-card ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 6px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <img src="image/SecreAIicon1.png" alt="SecreAI Icon" class="nav-logo-img">
+        <span><span class="logo-accent">SecreAI</span> &amp; Tools</span>
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html">Home</a>
+        <a href="index.html#tools">Tools</a>
+        <a href="index.html#articles" class="nav-active">Articles</a>
+        <a href="about-en.html">About</a>
+        <a href="contact-en.html">Contact</a>
+        <div class="lang-switcher">
+          <button id="lang-btn" class="lang-btn" aria-label="Switch Language">
+            <span class="lang-code">EN / JA</span>
+            <span id="current-lang-text">日本語</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-breadcrumb">
+    <div class="container">
+      <a href="index.html">Home</a> &gt; <a href="index.html#articles">Articles</a> &gt; ETS2toGoogleMAP Dev Log
+    </div>
+  </div>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>Building "ETS2toGoogleMAP": Real-Time ETS2 / ATS Position on Google Maps</h1>
+      <p>With driving sims crafted in such rich detail, I wondered: "Where would I be in the real world right now?"—this is the development log of turning that idea into reality.</p>
+      <div class="article-meta">
+        <span class="article-tag">Indie Dev</span>
+        <span class="article-tag">ETS2 / ATS</span>
+        <span class="article-tag">Local AI</span>
+        <span class="article-tag">Dev Log</span>
+        <span>Published: 2026-11-25</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="legal-card">
+        <div class="legal-content">
+
+          <p><strong>Euro Truck Simulator 2 (ETS2)</strong> and <strong>American Truck Simulator (ATS)</strong> are remarkably detailed driving simulators, down to road signs, townscapes, and landmarks.</p>
+          <p>While cruising down virtual highways, I thought: <strong>"If the world is built this faithfully, wouldn't it be fun to show where I am in the real world on Google Maps in real time?"</strong> That spark started the <strong>ETS2toGoogleMAP</strong> project.</p>
+
+          <figure class="article-figure">
+            <img src="image/ETS2toGoogleMAP_SS1.jpg" alt="Vehicle marker and anchor pins displayed on Google Maps around Akureyri, Iceland" loading="lazy">
+            <figcaption>In action (around Akureyri, Iceland): confidence-colored anchor pins (blue/green), driving trail, and yellow vehicle marker updated in real time</figcaption>
+          </figure>
+
+          <div class="toc-box">
+            <div class="toc-title">Table of Contents</div>
+            <ol class="toc-list">
+              <li><a href="#origin">1. Starting Point: First Question to Gemini</a></li>
+              <li><a href="#architecture">2. Architecture: Splitting into 3 Processes</a></li>
+              <li><a href="#prototype">3. Prototype Target: Starting with the Iceland DLC</a></li>
+              <li><a href="#challenge">4. Biggest Hurdle: Varying Map Scale</a></li>
+              <li><a href="#capture-tech">5. Capture Tech: 3 Triggers &amp; Spatial Ring Buffer</a></li>
+              <li><a href="#analysis-tech">6. Image Analysis &amp; Anchors: 0s Filter, Gemma 4 &amp; OSM Matching</a></li>
+              <li><a href="#display-tech">7. Display Tech: Telemetry &amp; Multi-Stage Hybrid Coordinate Transform</a></li>
+              <li><a href="#progress">8. Trial &amp; Error and Current Progress (~80% of Iceland Anchored)</a></li>
+              <li><a href="#roadmap">9. Roadmap: Refining Display &amp; Scaling to All Maps</a></li>
+            </ol>
+          </div>
+
+          <!-- 1. Origin -->
+          <h2 id="origin">1. Starting Point: First Question to Gemini</h2>
+          <p>I began by asking Gemini whether the idea was technically feasible in the first place:</p>
+
+          <div class="callout-box">
+            <strong>First Question to Gemini</strong>
+            <p style="margin: 0;">"If I capture the ETS2/ATS game screen, read road signs with something like Gemma 4 to estimate roughly where I am, and pass the corresponding real-world latitude and longitude to Google Maps to drop a pin—could this work (even as a concept for GPS-denied navigation)?"</p>
+          </div>
+
+          <p>From there, I iterated with Gemini on how to link in-game coordinates to real-world maps and how to structure the data pipeline.</p>
+
+          <!-- 2. Architecture -->
+          <h2 id="architecture">2. Architecture: Splitting into 3 Processes</h2>
+          <p>Rather than cramming everything into one monolithic app, I separated the system into <strong>three distinct processes</strong>:</p>
+
+          <div class="tool-summary-card">
+            <strong>3-Process Design</strong>
+            <ul>
+              <li><strong>1. Data Capture:</strong> Collects game screenshots and in-game telemetry/coordinates needed for localization.</li>
+              <li><strong>2. Analysis &amp; Database Creation:</strong> Analyzes captured data to build a database of anchor points mapping game coordinates to real-world latitude and longitude.</li>
+              <li><strong>3. Real-Time Calculation &amp; Display:</strong> Computes the current real-world position from the database and renders the pin on Google Maps in real time.</li>
+            </ul>
+          </div>
+
+          <p>Heavy analysis and database building stay on the developer/data side, with the goal of distributing <strong>Process 3 (Display)</strong> to end users.</p>
+
+          <!-- 3. Prototype -->
+          <h2 id="prototype">3. Prototype Target: Starting with the Iceland DLC</h2>
+          <p>Instead of tackling the entire ETS2/ATS world at once, I chose a compact, clearly bounded area for prototyping: the <strong>Iceland DLC</strong>. Being an island made it ideal for validation, and I began writing the three processes using <strong>Antigravity</strong>.</p>
+
+          <!-- 4. Challenge -->
+          <h2 id="challenge">4. Biggest Hurdle: Varying Map Scale</h2>
+          <p>The hardest technical obstacle was that <strong>the in-game map scale is not uniform</strong>.</p>
+
+          <div class="callout-box amber">
+            <strong>Why Simple Coordinate Conversion Fails</strong>
+            In ETS2 and ATS, scale varies significantly between dense city areas and rural highways. Applying a single linear transform across the entire map causes large drift on real-world Google Maps.
+          </div>
+
+          <!-- 5. Capture Tech -->
+          <h2 id="capture-tech">5. Capture Tech: 3 Triggers &amp; Spatial Ring Buffer</h2>
+          <p>Process 1 avoids wasting storage and analysis cost by combining <strong>three capture triggers</strong> with a <strong>spatial ring buffer</strong>:</p>
+
+          <div class="tool-summary-card">
+            <strong>1. Three Capture Triggers</strong>
+            <ul>
+              <li><strong>Target Approach Trigger (Multi-Shot):</strong> Computes forward distance and lateral offset (up to 45m) to <code>capture_targets</code>, shooting at far (55–90m), mid (28–55m), and near (8–28m) ranges for clear sign visibility.</li>
+              <li><strong>Visual Detection Trigger:</strong> <code>SignDetector</code> triggers when a road sign score exceeds a threshold, with cooldowns (20m urban / 50m rural).</li>
+              <li><strong>Periodic Driving Trigger:</strong> Captures every 1,500m normally, or every 250m in "city mode" (speed limit ≤ 60 km/h).</li>
+            </ul>
+          </div>
+
+          <div class="tool-summary-card">
+            <strong>2. Spatial Ring Buffer &amp; Deduplication</strong>
+            <ul>
+              <li><strong><code>SpatialRingBuffer</code>:</strong> Retains recent 550m of frames at 15m intervals to recover from slight timing offsets.</li>
+              <li><strong>Deduplication &amp; Fast-Travel Detection:</strong> Prevents duplicate shots per approach, resets after 200m departure, and clears buffers on jumps &gt; 3,000m.</li>
+              <li><strong>Queue Persistence:</strong> Saves JPEGs and registers coordinates, heading, speed limit, and score into SQLite <code>capture_queue</code>.</li>
+            </ul>
+          </div>
+
+          <!-- 6. Analysis Tech -->
+          <h2 id="analysis-tech">6. Image Analysis &amp; Anchors: 0s Filter, Gemma 4 &amp; OSM Matching</h2>
+          <p>Process 2 runs a fast, local-first pipeline to turn captured screenshots into high-confidence anchor points:</p>
+
+          <div class="tool-summary-card">
+            <strong>1. Event Bundling &amp; 0-Second Pre-Filter</strong>
+            <ul>
+              <li><strong>Event Bundling:</strong> Groups nearby frames (28m urban / 55m rural) into a single <code>EventBundle</code> to avoid redundant analysis.</li>
+              <li><strong>0-Second Pre-Filter:</strong> Skips bundles near existing high-confidence anchors (30m urban / 120m rural) before invoking OCR or LLM.</li>
+            </ul>
+          </div>
+
+          <div class="tool-summary-card">
+            <strong>2. PaddleOCR + Gemma 4 (LM Studio) Sign Structuring</strong>
+            <ul>
+              <li>Text extracted from sign regions via <code>PaddleOCR</code> is passed to a local LLM (<strong>Gemma 4</strong>) on LM Studio.</li>
+              <li>Corrects Icelandic OCR quirks against known place-name lists and structures route numbers, place names, and city limits into JSON.</li>
+            </ul>
+          </div>
+
+          <div class="tool-summary-card">
+            <strong>3. OpenStreetMap (OSM) Matching &amp; Confidence Management</strong>
+            <ul>
+              <li><strong>Real-World Coordinate Resolution:</strong> Prioritizes multi-route real intersections, followed by <code>city_limit</code> and OSM spatial matching.</li>
+              <li><strong>Confidence &amp; Deconfliction:</strong> Protects manual/high-confidence anchors, promotes only more accurate results, and applies minor deconfliction offsets when anchors are close.</li>
+            </ul>
+          </div>
+
+          <!-- 7. Display Tech -->
+          <h2 id="display-tech">7. Display Tech: Telemetry &amp; Multi-Stage Hybrid Coordinate Transform</h2>
+          <p>Process 3 (the distributable viewer) reads live telemetry and converts in-game coordinates into real-world latitude/longitude while absorbing scale variations:</p>
+
+          <figure class="article-figure">
+            <img src="image/ETS2toGoogleMAP_SS2.jpg" alt="ETS2 Real-World Navi main window with telemetry panel and Google Maps satellite view" loading="lazy">
+            <figcaption>"ETS2 Real-World Navi": live telemetry, interpolated coordinates, Google Maps (Satellite + Road) toggle, and OSM/Delaunay mesh visualization</figcaption>
+          </figure>
+
+          <div class="tool-summary-card">
+            <strong>1. Real-Time Telemetry via Shared Memory</strong>
+            <ul>
+              <li>Reads in-game coordinates (<code>game_x</code>, <code>game_z</code>) and heading at low overhead via the SCS Telemetry SDK shared memory plugin.</li>
+            </ul>
+          </div>
+
+          <div class="tool-summary-card">
+            <strong>2. Multi-Stage Hybrid Coordinate Transform</strong>
+            <p style="margin: 6px 0 8px;">Using stored anchors, road segments (matching in-game <code>.scs</code> roads with OSM), and city boundaries in SQLite, it computes position in priority order:</p>
+            <ul>
+              <li><strong>Priority 1: Road Polyline 1D Linear Referencing</strong> — Snaps to the current road segment and maps the distance ratio between two anchors onto the real OSM polyline.</li>
+              <li><strong>Priority 2: City-Area Local Interpolation</strong> — Switches to city-only anchors inside urban areas where scale differs from ~1:19 rural roads.</li>
+              <li><strong>Priority 3: Continuous Relative Tracking</strong> — Smoothly tracks relative movement right after leaving a mapped highway.</li>
+              <li><strong>Priority 4: Delaunay Triangulation &amp; Local Affine Fallback</strong> — Uses 2D affine transforms on Delaunay triangles outside road segments, falling back to weighted local affine or 1:19 offset interpolation in sparse regions.</li>
+            </ul>
+          </div>
+
+          <div class="callout-box">
+            <strong>Real-Time Map Updates</strong>
+            Calculated latitude, longitude, and heading are streamed to the map viewer for smooth live tracking.
+          </div>
+
+          <!-- 8. Progress -->
+          <h2 id="progress">8. Trial &amp; Error and Current Progress (~80% of Iceland Anchored)</h2>
+          <p>After many iterations comparing in-game data against real-world maps, <strong>roughly 80% of the Iceland map is now anchored</strong>, forming a solid foundation for real-time display.</p>
+
+          <!-- 9. Roadmap -->
+          <h2 id="roadmap">9. Roadmap: Refining Display &amp; Scaling to All Maps</h2>
+          <p>Next, the top priority is <strong>refining display accuracy and usability to complete the Iceland prototype</strong>.</p>
+          <p>Once Iceland is complete, the next step is scaling to <strong>all ETS2 and ATS maps</strong>—which will likely involve <strong>inviting contributors</strong> and <strong>planning how to streamline large-scale data analysis</strong>.</p>
+
+          <div class="callout-box purple">
+            <strong>Future Updates</strong>
+            Updates on the Iceland prototype completion, viewer release, and contributor calls will be posted here.
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-info">
+        <p class="footer-title">SecreAI &amp; Tools</p>
+        <p class="footer-sub">Developed &amp; Maintained by amachi</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about-en.html">About</a>
+        <a href="contact-en.html">Contact</a>
+        <a href="privacy-en.html">Privacy Policy</a>
+        <a href="disclaimer-en.html">Disclaimer</a>
+      </div>
+      <div class="footer-copy">
+        <p>&copy; 2026 amachi. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

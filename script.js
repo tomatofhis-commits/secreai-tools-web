@@ -184,7 +184,22 @@ const translations = {
     footer_about: "運営者情報",
     footer_contact: "お問い合わせ",
     footer_privacy: "プライバシーポリシー",
-    footer_terms: "免責事項"
+    footer_terms: "免責事項",
+    articles_title: "技術記事・開発コラム",
+    articles_subtitle: "ローカルLLMやAIエージェントを活用した開発ノウハウ・コスト削減手法を紹介しています。",
+    art_read_btn: "記事を読む",
+    art_mcp_badge: "コスト削減 / MCP",
+    art_mcp_title: "Antigravity × ローカルAI（MCPサーバー）でコストダウンする方法",
+    art_mcp_desc: "ログ解析やコード検索などの大量テキスト処理をローカルLLM（Gemma 4 12B / LM Studio）に任せ、クラウドAIのトークン消費を約40〜70%抑えるハイブリッド開発手法と設定方法を解説します。",
+    art_board_badge: "コスト削減 / MCPアプリ",
+    art_board_title: "MCPアプリ「ボード（ローカルAIスペース）」でコピペ画像・長文のトークン消費を抑える",
+    art_board_desc: "MCPサーバーでは防げないチャット欄へのコピペ画像や長文を「ボード」に貼り付け、「ボード」キーワードでローカルAIに前処理させてからクラウドAIへ渡す仕組みを紹介します。",
+    art_mini_badge: "個人開発 / ミニツール",
+    art_mini_title: "個人利用のために作ったミニツール3選（AI Meeting / TVList / YouTube多言語字幕）",
+    art_mini_desc: "ローカルAI同士の自動会議ツール、番組編成期の録画重複チェック拡張機能、YouTube用二言語字幕ジェネレーターの開発メモを紹介します。",
+    art_ets2_badge: "開発記録 / ETS2・ATS",
+    art_ets2_title: "ETS2 / ATS の走行位置をリアルタイムで Google マップに表示する「ETS2toGoogleMAP」開発記録",
+    art_ets2_desc: "Geminiへの最初の質問から、キャプチャ・解析DB・表示の3プロセス設計、アイスランドDLCでの試作、縮尺変動の壁、今後の全マップ対応展望までをまとめた開発記録です。"
   },
 
   en: {
@@ -371,7 +386,22 @@ const translations = {
     footer_about: "About",
     footer_contact: "Contact",
     footer_privacy: "Privacy Policy",
-    footer_terms: "Disclaimer"
+    footer_terms: "Disclaimer",
+    articles_title: "Tech Articles & Columns",
+    articles_subtitle: "Development know-how and cost-saving techniques using local LLMs and AI agents.",
+    art_read_btn: "Read Article",
+    art_mcp_badge: "Cost Optimization / MCP",
+    art_mcp_title: "How to Cut Development Costs with Antigravity × Local AI (MCP Server)",
+    art_mcp_desc: "A hybrid development workflow that delegates log analysis and code search to a local LLM (Gemma 4 12B / LM Studio), cutting cloud AI token usage by roughly 40%–70%.",
+    art_board_badge: "Cost Optimization / MCP App",
+    art_board_title: "Saving Tokens on Pasted Images & Long Text with the MCP App \"Board (Local AI Space)\"",
+    art_board_desc: "Paste screenshots or long text onto the \"Board\" and use the \"Board\" keyword so a local AI preprocesses them before passing only minimal results to cloud AI.",
+    art_mini_badge: "Indie Dev / Mini-Tools",
+    art_mini_title: "3 Mini-Tools Built for Personal Use (AI Meeting / TVList / YouTube Bilingual Subtitles)",
+    art_mini_desc: "Dev notes on an automated local-AI discussion tool, a TV recording overlap checker extension, and a bilingual YouTube subtitle generator.",
+    art_ets2_badge: "Dev Log / ETS2 & ATS",
+    art_ets2_title: "Building \"ETS2toGoogleMAP\": Real-Time ETS2 / ATS Position on Google Maps",
+    art_ets2_desc: "From the first Gemini prompt to the 3-process design (capture, analysis DB, display), Iceland DLC prototyping, varying map scale challenges, and full-map plans."
   }
 };
 
@@ -385,7 +415,11 @@ const BILINGUAL_PAGES = [
   'about',
   'contact',
   'privacy',
-  'disclaimer'
+  'disclaimer',
+  'article-mcp-app-board',
+  'article-antigravity-local-ai-mcp',
+  'article-personal-mini-tools',
+  'article-ets2-to-google-map'
 ];
 
 let currentLang = 'ja';
@@ -442,6 +476,10 @@ function updateLanguage(lang) {
   setHrefIfExists('link-subtitlocar-detail', lang === 'ja' ? 'subtitlocar.html' : 'subtitlocar-en.html');
   setHrefIfExists('link-twa-detail', lang === 'ja' ? 'trucker-walk-around.html' : 'trucker-walk-around-en.html');
   setHrefIfExists('link-mynewsreader-detail', lang === 'ja' ? 'mynewsreader.html' : 'mynewsreader-en.html');
+  setHrefIfExists('link-art-mcp', lang === 'ja' ? 'article-antigravity-local-ai-mcp.html' : 'article-antigravity-local-ai-mcp-en.html');
+  setHrefIfExists('link-art-board', lang === 'ja' ? 'article-mcp-app-board.html' : 'article-mcp-app-board-en.html');
+  setHrefIfExists('link-art-mini', lang === 'ja' ? 'article-personal-mini-tools.html' : 'article-personal-mini-tools-en.html');
+  setHrefIfExists('link-art-ets2', lang === 'ja' ? 'article-ets2-to-google-map.html' : 'article-ets2-to-google-map-en.html');
 
   const aboutHref = lang === 'ja' ? 'about.html' : 'about-en.html';
   const contactHref = lang === 'ja' ? 'contact.html' : 'contact-en.html';

@@ -7,6 +7,9 @@
   <title>ETS2 / ATS の走行位置をリアルタイムで Google マップに表示する「ETS2toGoogleMAP」開発記録 | SecreAI &amp; Tools</title>
   <meta name="description" content="ETS2・ATSのゲーム内走行位置を現実のGoogleマップにリアルタイム表示する「ETS2toGoogleMAP」の開発記録。Geminiへの最初の質問から3プロセス設計、アイスランドDLCでの試作、縮尺変動の壁、今後の全マップ対応展望までをまとめます。">
   <link rel="canonical" href="https://amachi-tools.win/article-ets2-to-google-map.html">
+  <link rel="alternate" hreflang="ja" href="https://amachi-tools.win/article-ets2-to-google-map.html">
+  <link rel="alternate" hreflang="en" href="https://amachi-tools.win/article-ets2-to-google-map-en.html">
+  <link rel="alternate" hreflang="x-default" href="https://amachi-tools.win/article-ets2-to-google-map.html">
   <link rel="icon" href="image/SecreAIicon1.png" type="image/png">
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -131,6 +134,12 @@
         <a href="index.html#articles" class="nav-active">記事・コラム</a>
         <a href="about.html">運営者情報</a>
         <a href="contact.html">お問い合わせ</a>
+        <div class="lang-switcher">
+          <button id="lang-btn" class="lang-btn" aria-label="Switch Language">
+            <span class="lang-code">JA / EN</span>
+            <span id="current-lang-text">English</span>
+          </button>
+        </div>
       </nav>
     </div>
   </header>
@@ -346,6 +355,7 @@
       </div>
     </div>
   </footer>
+  <script src="script.js"></script>
 </body>
 
 </html>

@@ -7,6 +7,9 @@
   <title>Antigravity × ローカルAI（MCPサーバー）で開発コストを劇的に下げる方法 | SecreAI &amp; Tools</title>
   <meta name="description" content="ローカルLLM（Gemma 4 12B / LM Studio）をMCPサーバーとしてAntigravityに組み込み、トークン消費を大幅に削減するハイブリッド開発手法と設定方法を解説します。">
   <link rel="canonical" href="https://amachi-tools.win/article-antigravity-local-ai-mcp.html">
+  <link rel="alternate" hreflang="ja" href="https://amachi-tools.win/article-antigravity-local-ai-mcp.html">
+  <link rel="alternate" hreflang="en" href="https://amachi-tools.win/article-antigravity-local-ai-mcp-en.html">
+  <link rel="alternate" hreflang="x-default" href="https://amachi-tools.win/article-antigravity-local-ai-mcp.html">
   <link rel="icon" href="image/SecreAIicon1.png" type="image/png">
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -253,6 +256,12 @@
         <a href="index.html#articles" class="nav-active">記事・コラム</a>
         <a href="about.html">運営者情報</a>
         <a href="contact.html">お問い合わせ</a>
+        <div class="lang-switcher">
+          <button id="lang-btn" class="lang-btn" aria-label="Switch Language">
+            <span class="lang-code">JA / EN</span>
+            <span id="current-lang-text">English</span>
+          </button>
+        </div>
       </nav>
     </div>
   </header>
@@ -533,6 +542,11 @@ if __name__ == "__main__":
             <p>たとえば「新しい機能の設計案」や「複雑なバグの切り分け方針」について、ローカルLLM上で複数の視点（設計担当・セキュリティ担当・ユーザー視点など）に議論を戦わせ、その結論だけをAntigravityに返す仕組みです。必須の機能ではありませんが、ローカルの計算資源を活かした面白い活用法のひとつとして検討してみる価値があります。</p>
           </div>
 
+          <div class="callout-box">
+            <strong>あわせて読みたい：チャット欄へのコピペ画像・長文も節約したい場合</strong>
+            MCPサーバーでファイル読み込みや検索を節約していても、チャット欄に直接貼り付けたスクリーンショット画像や長文テキストはそのままクラウドAIへ送信されます。この抜け穴をカバーする専用作業スペースについては、<a href="article-mcp-app-board.html">MCPアプリ「ボード（ローカルAIスペース）」でコピペ画像・長文のトークン消費を抑える</a>をご覧ください。
+          </div>
+
         </div>
       </div>
     </div>
@@ -557,6 +571,7 @@ if __name__ == "__main__":
       </div>
     </div>
   </footer>
+  <script src="script.js"></script>
 </body>
 
 </html>
