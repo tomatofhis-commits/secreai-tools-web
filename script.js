@@ -3,6 +3,8 @@ const translations = {
   ja: {
     // Navigation
     nav_secreai: "SecreAIとは",
+    nav_guide: "導入ガイド",
+    nav_articles: "記事・コラム",
     nav_prep: "事前準備",
     nav_basic: "基本設定",
     nav_api: "API一覧",
@@ -205,6 +207,8 @@ const translations = {
   en: {
     // Navigation
     nav_secreai: "About SecreAI",
+    nav_guide: "Setup Guide",
+    nav_articles: "Articles",
     nav_prep: "Prerequisites",
     nav_basic: "Basic Setup",
     nav_api: "API List",

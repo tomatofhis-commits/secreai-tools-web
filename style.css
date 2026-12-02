@@ -139,7 +139,7 @@ code {
   font-weight: 600;
   border-radius: var(--radius-sm);
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
   cursor: pointer;
   border: 1px solid transparent;
 }
@@ -181,6 +181,7 @@ code {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   height: 72px;
 }
 
@@ -193,6 +194,8 @@ code {
   text-decoration: none;
   color: var(--text-main);
   letter-spacing: -0.03em;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .nav-logo-img {
@@ -208,14 +211,15 @@ code {
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 14px;
 }
 
 .nav-menu a {
   text-decoration: none;
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 600;
+  white-space: nowrap;
   transition: color 0.2s;
 }
 
@@ -235,7 +239,9 @@ code {
   font-weight: 600;
   color: var(--text-main);
   cursor: pointer;
-  transition: all 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .lang-code {
@@ -245,6 +251,8 @@ code {
   color: var(--primary);
   padding: 2px 6px;
   border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .lang-btn:hover {
@@ -277,14 +285,16 @@ code {
   line-height: 1.25;
   letter-spacing: -0.03em;
   margin-bottom: 22px;
+  text-wrap: balance;
 }
 
 .hero-subtitle {
   font-size: 1.15rem;
   color: var(--text-muted);
-  max-width: 720px;
+  max-width: 780px;
   margin: 0 auto 34px;
   line-height: 1.75;
+  text-wrap: balance;
 }
 
 .hero-actions {
@@ -806,7 +816,7 @@ code {
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-sm);
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .tool-card:hover {
@@ -1095,7 +1105,7 @@ code {
   padding: 8px 16px;
   border-radius: var(--radius-sm);
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
   box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
 }
 
@@ -1118,7 +1128,7 @@ code {
   border-radius: var(--radius-sm);
   background-color: var(--bg-body);
   border: 1px solid var(--border);
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .tool-btn-store:hover {
@@ -1272,7 +1282,7 @@ code {
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-secondary-link:hover {
@@ -2073,7 +2083,7 @@ code {
   border-radius: var(--radius-md);
   padding: 16px 18px;
   text-decoration: none !important;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .github-issue-card:hover {
@@ -2131,7 +2141,7 @@ code {
   border-radius: var(--radius-md);
   padding: 20px;
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .related-tool-card:hover {
@@ -2483,5 +2493,49 @@ code {
   .info-table tbody td {
     padding: 10px 12px;
     font-size: 0.88rem;
+  }
+}
+
+/* --- Accessibility & Motion --- */
+section[id],
+[id] {
+  scroll-margin-top: 84px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  background-color: var(--primary);
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  z-index: 1000;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
