@@ -193,6 +193,9 @@ const translations = {
     art_mcp_badge: "コスト削減 / MCP",
     art_mcp_title: "Antigravity × ローカルAI（MCPサーバー）でコストダウンする方法",
     art_mcp_desc: "ログ解析やコード検索などの大量テキスト処理をローカルLLM（Gemma 4 12B / LM Studio）に任せ、クラウドAIのトークン消費を約40〜70%抑えるハイブリッド開発手法と設定方法を解説します。",
+    art_llm_cmp_badge: "ローカルLLM / 実測比較",
+    art_llm_cmp_title: "RTX 3060 12GBでGemma 4 26BとQwen 4 35Bを比較検証",
+    art_llm_cmp_desc: "VRAM 12GBのRTX 3060環境で最新MoEモデル2種をThinking ON条件で実測比較。生成速度、日本語の安定性、テトリス実動テスト、核戦争シミュレーションの回答差をまとめました。",
     art_board_badge: "コスト削減 / MCPアプリ",
     art_board_title: "MCPアプリ「ボード（ローカルAIスペース）」でコピペ画像・長文のトークン消費を抑える",
     art_board_desc: "MCPサーバーでは防げないチャット欄へのコピペ画像や長文を「ボード」に貼り付け、「ボード」キーワードでローカルAIに前処理させてからクラウドAIへ渡す仕組みを紹介します。",
@@ -397,6 +400,9 @@ const translations = {
     art_mcp_badge: "Cost Optimization / MCP",
     art_mcp_title: "How to Cut Development Costs with Antigravity × Local AI (MCP Server)",
     art_mcp_desc: "A hybrid development workflow that delegates log analysis and code search to a local LLM (Gemma 4 12B / LM Studio), cutting cloud AI token usage by roughly 40%–70%.",
+    art_llm_cmp_badge: "Local LLM / Benchmark",
+    art_llm_cmp_title: "Gemma 4 26B vs Qwen 4 35B on RTX 3060 12GB",
+    art_llm_cmp_desc: "Hands-on comparison of two MoE local LLMs on 12GB VRAM with Thinking ON: generation speed, Japanese stability, playable Tetris test, and post-nuclear simulation reasoning.",
     art_board_badge: "Cost Optimization / MCP App",
     art_board_title: "Saving Tokens on Pasted Images & Long Text with the MCP App \"Board (Local AI Space)\"",
     art_board_desc: "Paste screenshots or long text onto the \"Board\" and use the \"Board\" keyword so a local AI preprocesses them before passing only minimal results to cloud AI.",
@@ -421,6 +427,7 @@ const BILINGUAL_PAGES = [
   'privacy',
   'disclaimer',
   'article-mcp-app-board',
+  'article-gemma4-vs-qwen4-rtx3060',
   'article-antigravity-local-ai-mcp',
   'article-personal-mini-tools',
   'article-ets2-to-google-map'
@@ -481,6 +488,7 @@ function updateLanguage(lang) {
   setHrefIfExists('link-twa-detail', lang === 'ja' ? 'trucker-walk-around.html' : 'trucker-walk-around-en.html');
   setHrefIfExists('link-mynewsreader-detail', lang === 'ja' ? 'mynewsreader.html' : 'mynewsreader-en.html');
   setHrefIfExists('link-art-mcp', lang === 'ja' ? 'article-antigravity-local-ai-mcp.html' : 'article-antigravity-local-ai-mcp-en.html');
+  setHrefIfExists('link-art-llm-cmp', lang === 'ja' ? 'article-gemma4-vs-qwen4-rtx3060.html' : 'article-gemma4-vs-qwen4-rtx3060-en.html');
   setHrefIfExists('link-art-board', lang === 'ja' ? 'article-mcp-app-board.html' : 'article-mcp-app-board-en.html');
   setHrefIfExists('link-art-mini', lang === 'ja' ? 'article-personal-mini-tools.html' : 'article-personal-mini-tools-en.html');
   setHrefIfExists('link-art-ets2', lang === 'ja' ? 'article-ets2-to-google-map.html' : 'article-ets2-to-google-map-en.html');
