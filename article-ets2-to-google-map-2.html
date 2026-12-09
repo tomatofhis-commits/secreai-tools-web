@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【ETS2toGoogleMAP 開発記録 #2】アイスランド95%完成から欧米全土へ！3,235都市の境界展開と「距離標識の逆算測位」 | SecreAI &amp; Tools</title>
+  <meta name="description" content="ETS2・ATSの走行位置をGoogleマップにリアルタイム表示する「ETS2toGoogleMAP」開発記録の第2弾。アイスランド95%以上の完成からヨーロッパ・アメリカ全土への展開、国ごとの道路番号や旧マップの壁、サンフランシスコの交差点密度、距離標識の逆算測位、配布用インストーラーと協力者募集の展望をまとめます。">
+  <link rel="canonical" href="https://amachi-tools.win/article-ets2-to-google-map-2.html">
+  <link rel="alternate" hreflang="ja" href="https://amachi-tools.win/article-ets2-to-google-map-2.html">
+  <link rel="alternate" hreflang="en" href="https://amachi-tools.win/article-ets2-to-google-map-2-en.html">
+  <link rel="alternate" hreflang="x-default" href="https://amachi-tools.win/article-ets2-to-google-map-2.html">
+  <link rel="icon" href="image/SecreAIicon1.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7695104877965082" crossorigin="anonymous"></script>
+  <style>
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .article-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+    .toc-box {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin: 24px 0 32px;
+    }
+    .toc-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+    .toc-list {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 6px;
+    }
+    .toc-list a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .toc-list a:hover {
+      text-decoration: underline;
+    }
+    .callout-box {
+      border-left: 4px solid var(--primary);
+      background: var(--primary-light);
+      padding: 16px 20px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 20px 0;
+    }
+    .callout-box.amber {
+      border-left-color: var(--accent-amber);
+      background: var(--accent-amber-light);
+    }
+    .callout-box.purple {
+      border-left-color: var(--accent-purple);
+      background: var(--accent-purple-light);
+    }
+    .callout-box strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+    .article-figure {
+      margin: 22px 0 28px;
+      padding: 16px;
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+    .article-figure img {
+      max-width: min(100%, 760px);
+      height: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .article-figure figcaption {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .tool-summary-card {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      margin: 18px 0 24px;
+    }
+    .tool-summary-card ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 6px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 18px 0 24px;
+    }
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+    }
+    .comparison-table th,
+    .comparison-table td {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .comparison-table th {
+      background: var(--primary-light);
+      color: var(--text-main);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <img src="image/SecreAIicon1.png" alt="SecreAI Icon" class="nav-logo-img">
+        <span><span class="logo-accent">SecreAI</span> &amp; Tools</span>
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html">トップページ</a>
+        <a href="index.html#tools">公開ツール一覧</a>
+        <a href="index.html#articles" class="nav-active">記事・コラム</a>
+        <a href="about.html">運営者情報</a>
+        <a href="contact.html">お問い合わせ</a>
+        <div class="lang-switcher">
+          <button id="lang-btn" class="lang-btn" aria-label="Switch Language">
+            <span class="lang-code">JA / EN</span>
+            <span id="current-lang-text">English</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-breadcrumb">
+    <div class="container">
+      <a href="index.html">トップページ</a> &gt; <a href="index.html#articles">記事・コラム</a> &gt; ETS2toGoogleMAP 開発記録 #2
+    </div>
+  </div>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>【ETS2toGoogleMAP 開発記録 #2】アイスランド95%完成から欧米全土へ！3,235都市の境界展開と「距離標識の逆算測位」</h1>
+      <p>試作ターゲットだったアイスランド DLC の完成度が 95% 以上まで上がったことで、いよいよヨーロッパ全土（ETS2）・アメリカ全土（ATS）という世界スケールへ開発を進行させました。世界展開で見えてきた欧米それぞれの難しさと、それを乗り越える技術アップデートをまとめます。</p>
+      <div class="article-meta">
+        <span class="article-tag">個人開発</span>
+        <span class="article-tag">ETS2・ATS</span>
+        <span class="article-tag">ローカルAI</span>
+        <span class="article-tag">開発記録</span>
+        <span>公開日：2026-12-10</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="legal-card">
+        <div class="legal-content">
+
+          <p>前回の開発記録（<a href="article-ets2-to-google-map.html">ETS2toGoogleMAP 開発記録 #1</a>）では、アイスランド DLC を試作ターゲットに「約8割にアンカーを打った」段階までをご紹介しました。</p>
+          <p>その後も実走行と改修を重ねた結果、<strong>アイスランドの完成度が 95% 以上まで向上</strong>。島国での検証フェーズに確かな手応えが得られたため、ここで確立した仕組みを土台に、<strong>いよいよヨーロッパ全土（ETS2）とアメリカ全土（ATS）――世界スケールへの開発へと舵を切りました。</strong></p>
+
+          <figure class="article-figure">
+            <img src="image/IceLandAnker.jpg" alt="アイスランド全土に95%以上配置されたアンカーと道路区間の表示画面" loading="lazy">
+            <figcaption>アイスランド DLC の最新状況：島内 95% 以上にアンカーと道路区間が整備され、世界展開への確かな土台が完成</figcaption>
+          </figure>
+
+          <p>本記事では、アイスランドから世界へ対象を広げた際に直面した<strong>ヨーロッパ特有の難しさ</strong>や<strong>アメリカならではのスケール感と課題</strong>、そしてそれらを攻略するために導入した新技術をまとめます。</p>
+
+          <div class="toc-box">
+            <div class="toc-title">目次</div>
+            <ol class="toc-list">
+              <li><a href="#europe-challenges">ヨーロッパ展開の難しさ：国ごとの道路番号・フォーマット差と旧マップの壁</a></li>
+              <li><a href="#usa-challenges">アメリカ展開の特徴と壁：作りやすい街中アンカーと「圧倒的な数」との戦い</a></li>
+              <li><a href="#hybrid-gps">欧米全土で動かす「都市部 vs 郊外」ハイブリッド疑似GPSと 3,235 都市の境界展開</a></li>
+              <li><a href="#scale-cache">縮尺変動に備える「局所縮尺キャッシュ」の導入</a></li>
+              <li><a href="#ats-test">ATS 実走行テスト：スクショ 1,929 枚の再解析と「手動 vs 自動」比較実験</a></li>
+              <li><a href="#backtracking">発想の転換：「距離標識の逆算測位（Distance-Sign Backtracking）」</a></li>
+              <li><a href="#viewer-updates">ビュワーの使い勝手改善と基盤の安定化</a></li>
+              <li><a href="#next-phase">今後の予定：安全な配布用インストーラー整備と協力者募集のターンへ</a></li>
+            </ol>
+          </div>
+
+          <!-- 1 -->
+          <h2 id="europe-challenges">1. ヨーロッパ展開の難しさ：国ごとの道路番号・フォーマット差と旧マップの壁</h2>
+          <p>アイスランドでの成功を受けてヨーロッパ全土（ETS2）へ事前アンカーを展開しようとしたところ、単一エリアのアイスランドでは起きなかった<strong>ヨーロッパならではの難しさ</strong>に直面しました。</p>
+
+          <figure class="article-figure">
+            <img src="image/EUAnker.jpg" alt="ヨーロッパ全土に展開されたETS2の事前アンカー分布" loading="lazy">
+            <figcaption>ヨーロッパ全土（ETS2）へのアンカー展開状況：国ごとのルール差を吸収しながら基盤を拡充中</figcaption>
+          </figure>
+
+          <div class="tool-summary-card">
+            <strong>ヨーロッパで直面した3つの壁</strong>
+            <ul>
+              <li><strong>国ごとに道路番号の記載ルールが違う：</strong>欧州は多国籍マップのため、国によって高速道路や国道の表記体系がバラバラです。</li>
+              <li><strong>ゲーム内とリアルのフォーマット差で AI 照合が難しい：</strong>たとえばポーランドの高速道路は現実では「<code>S5</code>」なのに、ゲーム内のオーバーレイデータでは頭のアルファベットが省略されて「<code>5</code>」になっているケースが多数ありました。このようなフォーマットの違いが原因で OpenStreetMap（OSM）や AI による照合が外れ、事前アンカーが激減する国が出ていました。</li>
+              <li><strong>イギリスなど「古くからあるマップ」のフォーマット差：</strong>ETS2 は長年アップデートが続くゲームのため、イギリスのような初期から存在する古いマップは、最近の新しい DLC マップと内部フォーマットや作りが大きく異なります。そのため AI による自動解析が特に難しくなっています（※さらに、近いうちにイギリスの大規模ブラッシュアップが予定されているため、実施されたらまたやり直しになるという現実的な悩みもあります）。</li>
+            </ul>
+          </div>
+
+          <p>この対策として、国ごとの路線体系に合わせた<strong>プレフィックス補完マッチング</strong>（<code>S</code> / <code>A</code> / <code>M</code> 等の補完）や、欧州特有の「E道路（国際道路）」との併走重複・近接重複の整理を実施し、ヨーロッパ側の事前アンカー基盤を大きく底上げしました。</p>
+
+          <!-- 2 -->
+          <h2 id="usa-challenges">2. アメリカ展開の特徴と壁：作りやすい街中アンカーと「圧倒的な数」との戦い</h2>
+          <p>一方、アメリカ（ATS）へ展開してみると、ヨーロッパとはまた全く違う特徴と課題が見えてきました。</p>
+
+          <figure class="article-figure">
+            <img src="image/USAnker.jpg" alt="アメリカ全土に展開されたATSのアンカー分布" loading="lazy">
+            <figcaption>アメリカ全土（ATS）のアンカー分布：広大な国土ゆえに、どれだけ事前にアンカーを用意できるかが鍵</figcaption>
+          </figure>
+
+          <ul>
+            <li><strong>街中のアンカーが作りやすい：</strong>アメリカは交差点に<strong>通りの名称（Street / Ave / Blvd など）</strong>が大きく掲示されていることが多く、ヨーロッパに比べて「今どの交差点にいるか」を特定しやすいため、街中のアンカー自体は非常に作りやすいという強みがあります。</li>
+            <li><strong>大都会は精度が上がる反面、時間がかかる：</strong>サンフランシスコのような大都市圏では交差点の数が膨大です。細かくアンカーを打つほど街中の追従精度は劇的に上がりますが、その分どうしても作業時間がかかります。</li>
+            <li><strong>アメリカ全土では「圧倒的なアンカー数」になる：</strong>大陸規模のアメリカ全土をカバーしようとすると、必要なアンカー数は圧倒的なボリュームになります。いかに効率よく<strong>「どれだけ事前にアンカーを用意できるか」</strong>が、アメリカ攻略の最大のポイントです。</li>
+          </ul>
+
+          <figure class="article-figure">
+            <img src="image/SunFranciscoAnker.jpg" alt="サンフランシスコ周辺の緻密なアンカー配置とドロネー三角形メッシュ" loading="lazy">
+            <figcaption>サンフランシスコ周辺：交差点が多く時間はかかるものの、高密度なアンカーを配置することで街中の追従精度が大きく向上</figcaption>
+          </figure>
+
+          <!-- 3 -->
+          <h2 id="hybrid-gps">3. 欧米全土で動かす「都市部 vs 郊外」ハイブリッド疑似GPSと 3,235 都市の境界展開</h2>
+          <p>ヨーロッパ・アメリカ全土で共通して安定動作させるため、エリアの性質に応じた<strong>2層構造の疑似GPSルール</strong>を確立しました。</p>
+
+          <div class="tool-summary-card">
+            <strong>エリア別の座標補間ルール</strong>
+            <ul>
+              <li><strong>郊外（都市以外のエリア）：</strong>道路ポリラインへの追従 ＋ 前後 2 つのアンカー間での 1D 線形補間により、カーブや幹線道路を滑らかに追従します。</li>
+              <li><strong>都市部（街中エリア）：</strong>都市内の<strong>主アンカー 3 点（ドロネー三角形）</strong>による測位をベースにしつつ、外周の<strong>予備アンカー 5 点前後</strong>を事前に読み込んでブレンドすることで、3 点の切り替わり時のガクつきを抑えています。</li>
+            </ul>
+          </div>
+
+          <p>さらに、この都市部補間をアイスランド限定にしないため、ETS2・ATS 双方のゲームデータ（<code>.scs</code> アーカイブ）から都市境界（<code>city_areas</code>）を一括抽出する仕組みを構築しました。</p>
+          <ul>
+            <li><strong>ETS2（ヨーロッパ全土＋アイスランド）：</strong>29 件 → <strong>1,149 件</strong></li>
+            <li><strong>ATS（アメリカ全土）：</strong>0 件 → <strong>2,086 件</strong></li>
+            <li><strong>合計：3,235 件の都市エリア</strong>をデータベースへ登録</li>
+          </ul>
+          <p>これにより、ヨーロッパ・アメリカ全土のどの都市に入っても、自動的に街中専用の補間モードへ切り替わる土台が完成しました。</p>
+
+          <!-- 4 -->
+          <h2 id="scale-cache">4. 縮尺変動に備える「局所縮尺キャッシュ」の導入</h2>
+          <p>ETS2 / ATS 最大の難所である「場所による縮尺の違い（街中は約 1:2〜1:6、郊外は約 1:15〜1:20）」に対して、もう一歩踏み込んだ対策として<strong>局所縮尺キャッシュ（<code>anchor_scale_cache</code>）</strong>をデータベースに追加しました。</p>
+          <p>近接するアンカー同士の「ゲーム内距離」と「現実距離」の比率をあらかじめ計算し、各アンカーに局所縮尺と都市判定フラグを紐づけておく仕組みです（現在 <strong>1,150 件超</strong>をキャッシュ済み）。これにより、リアルタイム補間時の縮尺予測精度が一段と安定しました。</p>
+
+          <!-- 5 -->
+          <h2 id="ats-test">5. ATS 実走行テスト：スクショ 1,929 枚の再解析と「手動 vs 自動」比較実験</h2>
+          <p>続いて、アメリカ（ATS）のカリフォルニア沿岸（サンフランシスコ周辺など）を実際に走行し、約 2,000 枚（1,929 枚）のスクリーンショットを撮影して自動解析パイプラインの実戦テストを行いました。</p>
+          <p>HUD 領域のノイズ除外や ATS/USA 判定の修正を経て、自動生成されたアンカーと、手動で登録したサンフランシスコ周辺のフィードバックアンカーを<strong>あえて重複削除せずに突き合わせて比較</strong>したところ、非常に重要な「落とし穴」が見えてきました。</p>
+
+          <div class="table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>自動アンカー（例）</th>
+                  <th>最寄りの手動アンカー</th>
+                  <th>ゲーム距離差</th>
+                  <th>現実座標のズレ</th>
+                  <th>ズレの原因</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Sign: Oakland</td>
+                  <td>Route I580 x I80 JCT</td>
+                  <td>177 m</td>
+                  <td>9.61 km</td>
+                  <td>交差点ではなくオークランド中心座標に吸われた</td>
+                </tr>
+                <tr>
+                  <td>Sign: Vallejo</td>
+                  <td>US-101, Novato</td>
+                  <td>389 m</td>
+                  <td>24.94 km</td>
+                  <td>「この先 Vallejo」の<strong>方面看板</strong>を現在地として登録</td>
+                </tr>
+                <tr>
+                  <td>Sign: Gilroy（Gilroy 41）</td>
+                  <td>カリフォルニア沿岸手動点</td>
+                  <td>—</td>
+                  <td>約 66 km</td>
+                  <td>「<strong>41マイル先に Gilroy</strong>」という距離標識を現在地と誤認</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout-box amber">
+            <strong>見えてきた自動解析の最大の落とし穴</strong>
+            高速道路上に立つ「<code>Gilroy 41</code>（＝41マイル先に Gilroy）」のような<strong>距離標識・方面看板</strong>をそのまま地名として解決してしまうと、現在地から数 km〜数十 km 先の都市中心に誤アンカーが置かれてしまいます。
+          </div>
+
+          <!-- 6 -->
+          <h2 id="backtracking">6. 発想の転換：「距離標識の逆算測位（Distance-Sign Backtracking）」</h2>
+          <p>「<code>Gilroy 41</code> という看板を見て、現実の地図から 41 マイル手前の正確な位置を探す」作業は、人間の手で行うと非常に大変です。</p>
+          <p>しかし見方を変えれば、<strong>「目的地の座標」「看板に書かれた距離」「他のアンカーから予測した現在地」</strong>の3つが揃っているため、<strong>AI と幾何計算にとってはむしろ得意な問題</strong>だと気づきました。そこで、距離標識を捨てるのではなく活用する<strong>「距離標識の逆算測位」</strong>を実装しました。</p>
+
+          <div class="tool-summary-card">
+            <strong>距離標識の逆算測位（ETS2: km / ATS: マイル両対応）の流れ</strong>
+            <ul>
+              <li><strong>1. LLM で「地名＋距離」を分離抽出：</strong>ローカル LLM（Gemma 4）のプロンプトを拡張し、<code>Gilroy 41</code> のような距離標識は通常の現在地（<code>places</code>）に混ぜず、専用の <code>distance_signs</code> として構造化抽出します。</li>
+              <li><strong>2. 目的地から「手前 D km」へ逆算配置：</strong>ATS はマイル→km 換算（<code>× 1.60934</code>）、ETS2 はそのまま km として計算。目的地の現実座標から、他アンカーの予測位置方向へ向かって指定距離だけ手前に戻した座標を算出します。</li>
+              <li><strong>3. 縮尺境界を考慮した矛盾ガード：</strong>街中（1:3）と郊外（1:20）の境界では予測位置にある程度のズレが生じるため、極端な誤読だけを弾く柔軟な矛盾ガードを設けて安全に登録します。</li>
+            </ul>
+          </div>
+
+          <!-- 7 -->
+          <h2 id="viewer-updates">7. ビュワーの使い勝手改善と基盤の安定化</h2>
+          <p>アルゴリズム面だけでなく、日々使うビュワーや開発ワークフローの使い勝手も着実にブラッシュアップしています。</p>
+          <ul>
+            <li><strong>起動時の ETS2 / ATS 両方表示＆自動切替：</strong>アプリ起動時は欧米両方のアンカーを表示し、ゲーム起動を検知した瞬間にプレイ中のタイトル（ETS2 または ATS）のみへ自動で切り替わります。</li>
+            <li><strong>フィードバックの差分マージ対応：</strong>フィードバック用フォルダの JSON を読み込む際、前回取り込み済みの履歴をスキップして新規分だけを安全に取り込めるようにしました。</li>
+            <li><strong>「道路区間の再構築」エラーの解消：</strong>依存モジュール（<code>osmium</code>）の同梱・非同期ジョブ化・ユニバーサル化により、ビュワー上からの道路区間再構築が安定動作するようになりました。</li>
+          </ul>
+
+          <!-- 8 -->
+          <h2 id="next-phase">8. 今後の予定：安全な配布用インストーラー整備と協力者募集のターンへ</h2>
+          <p>アイスランドの 95% 以上が完成し、欧米全土（3,235 都市）の受け皿と自動解析の精度向上まで道筋がついたことで、プロジェクトはいよいよ次のステージに入ります。</p>
+          <p>ここから先の最優先テーマは、<strong>「安全かつ利便性の高い配布用インストーラーの整備」</strong>です。導入時のセキュリティ面やセットアップの手軽さをしっかり整えたうえで、実際に ETS2 / ATS を走りながらフィードバックやアンカー拡充に参加していただける<strong>協力者を集うターンへ移行</strong>していく予定です。</p>
+
+          <div class="callout-box purple">
+            <strong>今後のアップデートについて</strong>
+            配布用インストーラーの公開準備や、協力者募集の詳細が整い次第、本サイトにて改めてお知らせします。前回の記事（<a href="article-ets2-to-google-map.html">開発記録 #1</a>）とあわせて、今後の展開もぜひチェックしてみてください。
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-info">
+        <p class="footer-title">SecreAI &amp; Tools</p>
+        <p class="footer-sub">開発・運営：amachi | 無料AI・配信支援・便利ツール公式サイト</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">トップページ</a>
+        <a href="about.html">運営者情報</a>
+        <a href="contact.html">お問い合わせ</a>
+        <a href="privacy.html">プライバシーポリシー</a>
+        <a href="disclaimer.html">免責事項</a>
+      </div>
+      <div class="footer-copy">
+        <p>&copy; 2026 amachi. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+
+</html>

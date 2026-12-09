@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[ETS2toGoogleMAP Dev Log #2] From 95%+ Iceland to All of Europe &amp; the US: 3,235 City Areas &amp; Distance-Sign Backtracking | SecreAI &amp; Tools</title>
+  <meta name="description" content="Part 2 of the ETS2toGoogleMAP dev log: reaching 95%+ completion in Iceland, scaling to all of Europe (ETS2) and the US (ATS), European road-number &amp; legacy map challenges, dense US cities like San Francisco, Distance-Sign Backtracking, and preparing a safe installer for contributors.">
+  <link rel="canonical" href="https://amachi-tools.win/article-ets2-to-google-map-2-en.html">
+  <link rel="alternate" hreflang="ja" href="https://amachi-tools.win/article-ets2-to-google-map-2.html">
+  <link rel="alternate" hreflang="en" href="https://amachi-tools.win/article-ets2-to-google-map-2-en.html">
+  <link rel="alternate" hreflang="x-default" href="https://amachi-tools.win/article-ets2-to-google-map-2.html">
+  <link rel="icon" href="image/SecreAIicon1.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7695104877965082" crossorigin="anonymous"></script>
+  <style>
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .article-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+    .toc-box {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin: 24px 0 32px;
+    }
+    .toc-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+    .toc-list {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 6px;
+    }
+    .toc-list a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .toc-list a:hover {
+      text-decoration: underline;
+    }
+    .callout-box {
+      border-left: 4px solid var(--primary);
+      background: var(--primary-light);
+      padding: 16px 20px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 20px 0;
+    }
+    .callout-box.amber {
+      border-left-color: var(--accent-amber);
+      background: var(--accent-amber-light);
+    }
+    .callout-box.purple {
+      border-left-color: var(--accent-purple);
+      background: var(--accent-purple-light);
+    }
+    .callout-box strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+    .article-figure {
+      margin: 22px 0 28px;
+      padding: 16px;
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+    .article-figure img {
+      max-width: min(100%, 760px);
+      height: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .article-figure figcaption {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .tool-summary-card {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      margin: 18px 0 24px;
+    }
+    .tool-summary-card ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 6px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 18px 0 24px;
+    }
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+    }
+    .comparison-table th,
+    .comparison-table td {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .comparison-table th {
+      background: var(--primary-light);
+      color: var(--text-main);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <img src="image/SecreAIicon1.png" alt="SecreAI Icon" class="nav-logo-img">
+        <span><span class="logo-accent">SecreAI</span> &amp; Tools</span>
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html">Home</a>
+        <a href="index.html#tools">Tools</a>
+        <a href="index.html#articles" class="nav-active">Articles</a>
+        <a href="about-en.html">About</a>
+        <a href="contact-en.html">Contact</a>
+        <div class="lang-switcher">
+          <button id="lang-btn" class="lang-btn" aria-label="Switch Language">
+            <span class="lang-code">JA / EN</span>
+            <span id="current-lang-text">日本語</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-breadcrumb">
+    <div class="container">
+      <a href="index.html">Home</a> &gt; <a href="index.html#articles">Articles</a> &gt; ETS2toGoogleMAP Dev Log #2
+    </div>
+  </div>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>[ETS2toGoogleMAP Dev Log #2] From 95%+ Iceland to All of Europe &amp; the US: 3,235 City Areas &amp; Distance-Sign Backtracking</h1>
+      <p>With the Iceland DLC prototype now over 95% complete, development has officially moved on to a worldwide scale—covering all of Europe (ETS2) and the United States (ATS). Here are the regional challenges uncovered along the way and the technical breakthroughs that solved them.</p>
+      <div class="article-meta">
+        <span class="article-tag">Indie Dev</span>
+        <span class="article-tag">ETS2 &amp; ATS</span>
+        <span class="article-tag">Local AI</span>
+        <span class="article-tag">Dev Log</span>
+        <span>Published: 2026-12-10</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="legal-card">
+        <div class="legal-content">
+
+          <p>In our previous dev log (<a href="article-ets2-to-google-map-en.html">ETS2toGoogleMAP Dev Log #1</a>), we shared how we built a prototype on the Iceland DLC and anchored roughly 80% of the island.</p>
+          <p>Thanks to continued testing and refinement, <strong>Iceland has now reached over 95% completion</strong>. With the core pipeline proven on an entire island, we have officially moved on to <strong>scaling development to the rest of the world—all of Europe (ETS2) and the United States (ATS)</strong>.</p>
+
+          <figure class="article-figure">
+            <img src="image/IceLandAnker.jpg" alt="Iceland map showing over 95% anchor and road segment coverage" loading="lazy">
+            <figcaption>Latest Iceland DLC coverage: over 95% anchored, providing a solid foundation for worldwide expansion</figcaption>
+          </figure>
+
+          <p>This article covers the distinct challenges of expanding into Europe and the United States, along with the new algorithms built to handle them.</p>
+
+          <div class="toc-box">
+            <div class="toc-title">Table of Contents</div>
+            <ol class="toc-list">
+              <li><a href="#europe-challenges">Why Europe Is Tricky: Regional Road Formats &amp; Legacy Maps</a></li>
+              <li><a href="#usa-challenges">Why the US Is Different: Street-Name Signs &amp; Sheer Scale</a></li>
+              <li><a href="#hybrid-gps">Hybrid Urban/Rural Pseudo-GPS &amp; 3,235 City Areas Across Europe and the US</a></li>
+              <li><a href="#scale-cache">Precomputed Local Scale Cache for Varying Map Scales</a></li>
+              <li><a href="#ats-test">ATS Road Test: Re-Analyzing 1,929 Screenshots &amp; Manual vs. Auto Comparison</a></li>
+              <li><a href="#backtracking">Flipping the Problem: Distance-Sign Backtracking</a></li>
+              <li><a href="#viewer-updates">Viewer Usability Improvements &amp; Stability Fixes</a></li>
+              <li><a href="#next-phase">What's Next: Safe Distribution Installer &amp; Inviting Contributors</a></li>
+            </ol>
+          </div>
+
+          <!-- 1 -->
+          <h2 id="europe-challenges">1. Why Europe Is Tricky: Regional Road Formats &amp; Legacy Maps</h2>
+          <p>Expanding from Iceland to all of Europe (ETS2) immediately exposed challenges that simply didn't exist on a single-country island:</p>
+
+          <figure class="article-figure">
+            <img src="image/EUAnker.jpg" alt="Pre-seeded anchor distribution across Europe in ETS2" loading="lazy">
+            <figcaption>Anchor distribution across Europe (ETS2): expanding coverage while bridging country-by-country format differences</figcaption>
+          </figure>
+
+          <div class="tool-summary-card">
+            <strong>Three Major Hurdles in Europe</strong>
+            <ul>
+              <li><strong>Different road-numbering conventions per country:</strong> Every European country follows its own highway and route naming rules.</li>
+              <li><strong>In-game vs. real-world format mismatches:</strong> In Poland, for example, real-world expressway <code>S5</code> is stored simply as <code>5</code> in the in-game overlay data—making automated AI and OpenStreetMap (OSM) matching much harder and causing sparse pre-seeded anchors in certain countries.</li>
+              <li><strong>Legacy maps like the UK:</strong> Older base-game regions such as the UK use noticeably different internal formats compared to modern DLCs, making AI-based analysis significantly harder. (And with a UK map rework on the horizon, any manual work done there will eventually have to be redone!)</li>
+            </ul>
+          </div>
+
+          <p>To tackle this, we implemented country-aware <strong>prefix-completion matching</strong> (e.g., <code>S</code>, <code>A</code>, <code>M</code>) and cleaned up concurrent E-road overlaps and clustered duplicates, strengthening the European anchor base.</p>
+
+          <!-- 2 -->
+          <h2 id="usa-challenges">2. Why the US Is Different: Street-Name Signs &amp; Sheer Scale</h2>
+          <p>Expanding into the United States (ATS) revealed a completely different set of strengths and bottlenecks:</p>
+
+          <figure class="article-figure">
+            <img src="image/USAnker.jpg" alt="Anchor distribution across the United States in ATS" loading="lazy">
+            <figcaption>Anchor distribution across the United States (ATS): pre-seeding as many anchors as possible is critical at continental scale</figcaption>
+          </figure>
+
+          <ul>
+            <li><strong>Urban anchors are easier to pinpoint:</strong> US intersections frequently display clear street names (Street, Ave, Blvd), making it much easier to place accurate city anchors compared to Europe.</li>
+            <li><strong>Big cities trade time for precision:</strong> Dense metros like San Francisco have a huge number of intersections—anchoring them yields impressive urban accuracy, but takes considerable time.</li>
+            <li><strong>Massive total anchor count:</strong> Covering the entire US requires an overwhelming number of anchors. The key to conquering ATS is <strong>how many reliable anchors we can pre-seed automatically</strong> before driving.</li>
+          </ul>
+
+          <figure class="article-figure">
+            <img src="image/SunFranciscoAnker.jpg" alt="Dense anchor network and Delaunay triangulation mesh in San Francisco" loading="lazy">
+            <figcaption>San Francisco area: high intersection density takes time to map, but delivers remarkably accurate urban tracking</figcaption>
+          </figure>
+
+          <!-- 3 -->
+          <h2 id="hybrid-gps">3. Hybrid Urban/Rural Pseudo-GPS &amp; 3,235 City Areas Across Europe and the US</h2>
+          <p>To ensure consistent tracking beyond trunk highways, we formalized a <strong>two-tier pseudo-GPS interpolation engine</strong> designed to work seamlessly across both continents:</p>
+
+          <div class="tool-summary-card">
+            <strong>Area-Based Interpolation Rules</strong>
+            <ul>
+              <li><strong>Rural / Outside Cities:</strong> Road polyline tracking combined with 1D linear referencing between two adjacent anchors for smooth highway and curve tracking.</li>
+              <li><strong>Urban / Inside Cities:</strong> <strong>3-point primary triangulation (Delaunay)</strong> inside city boundaries, smoothly blended with roughly <strong>5 surrounding backup anchors</strong> preloaded to prevent jumps when transitioning between triangles.</li>
+            </ul>
+          </div>
+
+          <p>To activate urban interpolation everywhere—not just in Iceland—we built a bulk extractor that reads <code>city_areas</code> directly from both ETS2 and ATS <code>.scs</code> archives:</p>
+          <ul>
+            <li><strong>ETS2 (All of Europe + Iceland):</strong> 29 → <strong>1,149 city areas</strong></li>
+            <li><strong>ATS (All of the US):</strong> 0 → <strong>2,086 city areas</strong></li>
+            <li><strong>Total: 3,235 city areas</strong> registered in SQLite</li>
+          </ul>
+
+          <!-- 4 -->
+          <h2 id="scale-cache">4. Precomputed Local Scale Cache for Varying Map Scales</h2>
+          <p>Because ETS2 and ATS map scales vary dramatically between cities (roughly 1:2–1:6) and highways (1:15–1:20), we introduced a precomputed <strong>Local Scale Cache (<code>anchor_scale_cache</code>)</strong>.</p>
+          <p>By calculating the ratio of real-world distance to in-game distance among neighboring anchors (now caching <strong>over 1,150 anchors</strong>), the engine knows each area's expected scale and urban/rural classification ahead of time—significantly improving real-time stability.</p>
+
+          <!-- 5 -->
+          <h2 id="ats-test">5. ATS Road Test: Re-Analyzing 1,929 Screenshots &amp; Manual vs. Auto Comparison</h2>
+          <p>Next, we ran a real-world driving test along the California coast (including the San Francisco Bay Area) in ATS, capturing 1,929 screenshots for batch analysis.</p>
+          <p>After excluding HUD clutter and fixing ATS/USA detection, we intentionally kept auto-generated anchors alongside manually placed feedback anchors to compare their accuracy side by side—uncovering a critical pitfall:</p>
+
+          <div class="table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Auto Anchor (Example)</th>
+                  <th>Nearest Manual Anchor</th>
+                  <th>In-Game Diff</th>
+                  <th>Real-World Offset</th>
+                  <th>Root Cause</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Sign: Oakland</td>
+                  <td>Route I580 x I80 JCT</td>
+                  <td>177 m</td>
+                  <td>9.61 km</td>
+                  <td>Pulled to Oakland city center instead of the junction</td>
+                </tr>
+                <tr>
+                  <td>Sign: Vallejo</td>
+                  <td>US-101, Novato</td>
+                  <td>389 m</td>
+                  <td>24.94 km</td>
+                  <td>Directional sign ("Vallejo ahead") treated as current location</td>
+                </tr>
+                <tr>
+                  <td>Sign: Gilroy (Gilroy 41)</td>
+                  <td>California coast manual pin</td>
+                  <td>—</td>
+                  <td>~66 km</td>
+                  <td>Distance sign ("<strong>Gilroy 41 miles</strong>") placed at Gilroy's center</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout-box amber">
+            <strong>The Biggest Pitfall in Automated Sign Analysis</strong>
+            Highway distance signs like <code>Gilroy 41</code> (meaning Gilroy is 41 miles ahead) were being resolved as the truck's current location, introducing errors of several kilometers to tens of kilometers.
+          </div>
+
+          <!-- 6 -->
+          <h2 id="backtracking">6. Flipping the Problem: Distance-Sign Backtracking</h2>
+          <p>Finding the exact spot "41 miles before Gilroy" by hand on a map is tedious. However, with <strong>the destination's real coordinates</strong>, <strong>the distance printed on the sign</strong>, and <strong>the predicted position from surrounding anchors</strong>, this is actually a problem where <strong>AI + geometry excels</strong>.</p>
+          <p>Instead of discarding distance signs, we implemented <strong>Distance-Sign Backtracking</strong>:</p>
+
+          <div class="tool-summary-card">
+            <strong>How Distance-Sign Backtracking Works (ETS2 km / ATS miles)</strong>
+            <ul>
+              <li><strong>1. Structured Extraction via Local LLM:</strong> Extended the Gemma 4 prompt so signs with a place name and distance (e.g., <code>Gilroy 41</code>) are extracted into a dedicated <code>distance_signs</code> field rather than <code>places</code>.</li>
+              <li><strong>2. Geometric Backtracking:</strong> Converts miles to kilometers automatically for ATS (<code>× 1.60934</code>) while keeping km for ETS2, then projects backward from the destination along the vector toward the predicted current position by the exact sign distance.</li>
+              <li><strong>3. Scale-Aware Consistency Guard:</strong> Uses a flexible tolerance guard that accounts for scale transitions between urban (1:3) and rural (1:20) zones while still blocking gross misreads.</li>
+            </ul>
+          </div>
+
+          <!-- 7 -->
+          <h2 id="viewer-updates">7. Viewer Usability Improvements &amp; Stability Fixes</h2>
+          <ul>
+            <li><strong>Dual-Game Startup &amp; Auto-Switch:</strong> Displays both ETS2 and ATS anchors on startup, then automatically filters to the active game as soon as <code>eurotrucks2.exe</code> or <code>amtrucks.exe</code> is detected.</li>
+            <li><strong>Incremental Feedback Merging:</strong> Tracks previously merged feedback JSON files so only new entries are imported.</li>
+            <li><strong>Road Segment Rebuild Fixes:</strong> Bundled <code>osmium</code>, moved rebuilds to an asynchronous background job, and generalized the endpoint for both games.</li>
+          </ul>
+
+          <!-- 8 -->
+          <h2 id="next-phase">8. What's Next: Safe Distribution Installer &amp; Inviting Contributors</h2>
+          <p>With Iceland over 95% complete and the multi-continent infrastructure (3,235 city areas, local scale caching, and smarter sign analysis) in place, the project is ready for its next milestone.</p>
+          <p>The next priority is <strong>building a safe, user-friendly distribution installer</strong>. Once installation is smooth and secure, we plan to transition into the <strong>contributor phase</strong>—welcoming fellow ETS2 / ATS drivers to test the viewer, share feedback, and help expand map coverage together.</p>
+
+          <div class="callout-box purple">
+            <strong>Stay Tuned</strong>
+            Updates on the public installer release and contributor guidelines will be announced here. You can also read <a href="article-ets2-to-google-map-en.html">Dev Log #1</a> for the full background of the project.
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-info">
+        <p class="footer-title">SecreAI &amp; Tools</p>
+        <p class="footer-sub">Developed &amp; Maintained by amachi</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about-en.html">About</a>
+        <a href="contact-en.html">Contact</a>
+        <a href="privacy-en.html">Privacy Policy</a>
+        <a href="disclaimer-en.html">Disclaimer</a>
+      </div>
+      <div class="footer-copy">
+        <p>&copy; 2026 amachi. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

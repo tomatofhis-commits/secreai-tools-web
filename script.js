@@ -202,9 +202,16 @@ const translations = {
     art_mini_badge: "個人開発 / ミニツール",
     art_mini_title: "個人利用のために作ったミニツール3選（AI Meeting / TVList / YouTube多言語字幕）",
     art_mini_desc: "ローカルAI同士の自動会議ツール、番組編成期の録画重複チェック拡張機能、YouTube用二言語字幕ジェネレーターの開発メモを紹介します。",
-    art_ets2_badge: "開発記録 / ETS2・ATS",
+    art_ets2_badge: "開発記録 #1 / ETS2・ATS",
     art_ets2_title: "ETS2 / ATS の走行位置をリアルタイムで Google マップに表示する「ETS2toGoogleMAP」開発記録",
-    art_ets2_desc: "Geminiへの最初の質問から、キャプチャ・解析DB・表示の3プロセス設計、アイスランドDLCでの試作、縮尺変動の壁、今後の全マップ対応展望までをまとめた開発記録です。"
+    art_ets2_desc: "Geminiへの最初の質問から、キャプチャ・解析DB・表示の3プロセス設計、アイスランドDLCでの試作、縮尺変動の壁、今後の全マップ対応展望までをまとめた開発記録です。",
+    art_ets2_2_badge: "開発記録 #2 / ETS2・ATS",
+    art_ets2_2_title: "【ETS2toGoogleMAP 開発記録 #2】アイスランド95%完成から欧米全土へ！3,235都市の境界展開と「距離標識の逆算測位」",
+    art_ets2_2_desc: "アイスランド95%以上の完成から欧米全土（3,235都市）への展開、道路番号の落とし穴、局所縮尺キャッシュ、距離標識の逆算測位、配布用インストーラー整備と協力者募集の展望をまとめました。",
+    art_grp_ets2: "ETS2toGoogleMAP 開発記録シリーズ",
+    art_grp_ai: "ローカルAI・MCP コスト削減＆検証",
+    art_grp_mini: "個人開発・ミニツール",
+    art_order_note: "新しい順"
   },
 
   en: {
@@ -409,9 +416,16 @@ const translations = {
     art_mini_badge: "Indie Dev / Mini-Tools",
     art_mini_title: "3 Mini-Tools Built for Personal Use (AI Meeting / TVList / YouTube Bilingual Subtitles)",
     art_mini_desc: "Dev notes on an automated local-AI discussion tool, a TV recording overlap checker extension, and a bilingual YouTube subtitle generator.",
-    art_ets2_badge: "Dev Log / ETS2 & ATS",
+    art_ets2_badge: "Dev Log #1 / ETS2 & ATS",
     art_ets2_title: "Building \"ETS2toGoogleMAP\": Real-Time ETS2 / ATS Position on Google Maps",
-    art_ets2_desc: "From the first Gemini prompt to the 3-process design (capture, analysis DB, display), Iceland DLC prototyping, varying map scale challenges, and full-map plans."
+    art_ets2_desc: "From the first Gemini prompt to the 3-process design (capture, analysis DB, display), Iceland DLC prototyping, varying map scale challenges, and full-map plans.",
+    art_ets2_2_badge: "Dev Log #2 / ETS2 & ATS",
+    art_ets2_2_title: "[ETS2toGoogleMAP Dev Log #2] From 95%+ Iceland to All of Europe & the US: 3,235 City Areas & Distance-Sign Backtracking",
+    art_ets2_2_desc: "Reaching 95%+ in Iceland, scaling to 3,235 European & US city areas, local scale caching, Distance-Sign Backtracking, and preparing a safe installer for contributors.",
+    art_grp_ets2: "ETS2toGoogleMAP Dev Log Series",
+    art_grp_ai: "Local AI & MCP Cost-Saving / Benchmarks",
+    art_grp_mini: "Indie Dev & Mini Tools",
+    art_order_note: "Newest first"
   }
 };
 
@@ -430,7 +444,8 @@ const BILINGUAL_PAGES = [
   'article-gemma4-vs-qwen4-rtx3060',
   'article-antigravity-local-ai-mcp',
   'article-personal-mini-tools',
-  'article-ets2-to-google-map'
+  'article-ets2-to-google-map',
+  'article-ets2-to-google-map-2'
 ];
 
 let currentLang = 'ja';
@@ -492,6 +507,7 @@ function updateLanguage(lang) {
   setHrefIfExists('link-art-board', lang === 'ja' ? 'article-mcp-app-board.html' : 'article-mcp-app-board-en.html');
   setHrefIfExists('link-art-mini', lang === 'ja' ? 'article-personal-mini-tools.html' : 'article-personal-mini-tools-en.html');
   setHrefIfExists('link-art-ets2', lang === 'ja' ? 'article-ets2-to-google-map.html' : 'article-ets2-to-google-map-en.html');
+  setHrefIfExists('link-art-ets2-2', lang === 'ja' ? 'article-ets2-to-google-map-2.html' : 'article-ets2-to-google-map-2-en.html');
 
   const aboutHref = lang === 'ja' ? 'about.html' : 'about-en.html';
   const contactHref = lang === 'ja' ? 'contact.html' : 'contact-en.html';

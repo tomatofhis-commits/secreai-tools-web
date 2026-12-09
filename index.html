@@ -704,57 +704,106 @@
         <h2 class="section-title" data-i18n="articles_title">技術記事・開発コラム</h2>
         <p class="section-subtitle" data-i18n="articles_subtitle">ローカルLLMやAIエージェントを活用した開発ノウハウ・コスト削減手法を紹介しています。</p>
       </div>
-      <div class="tools-grid">
-        <article class="tool-card">
-          <div class="tool-card-header">
-            <span class="tool-badge" data-i18n="art_llm_cmp_badge">ローカルLLM / 実測比較</span>
-          </div>
-          <h3 class="tool-title" data-i18n="art_llm_cmp_title">RTX 3060 12GBでGemma 4 26BとQwen 4 35Bを比較検証</h3>
-          <p class="tool-desc" data-i18n="art_llm_cmp_desc">VRAM 12GBのRTX 3060環境で最新MoEモデル2種をThinking ON条件で実測比較。生成速度、日本語の安定性、テトリス実動テスト、核戦争シミュレーションの回答差をまとめました。</p>
-          <div class="tool-actions">
-            <a id="link-art-llm-cmp" href="article-gemma4-vs-qwen4-rtx3060.html" class="btn btn-primary" data-i18n="art_read_btn">記事を読む</a>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div class="tool-card-header">
-            <span class="tool-badge" data-i18n="art_mcp_badge">コスト削減 / MCP</span>
-          </div>
-          <h3 class="tool-title" data-i18n="art_mcp_title">Antigravity × ローカルAI（MCPサーバー）でコストダウンする方法</h3>
-          <p class="tool-desc" data-i18n="art_mcp_desc">ログ解析やコード検索などの大量テキスト処理をローカルLLM（Gemma 4 12B / LM Studio）に任せ、クラウドAIのトークン消費を約40〜70%抑えるハイブリッド開発手法と設定方法を解説します。</p>
-          <div class="tool-actions">
-            <a id="link-art-mcp" href="article-antigravity-local-ai-mcp.html" class="btn btn-primary" data-i18n="art_read_btn">記事を読む</a>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div class="tool-card-header">
-            <span class="tool-badge" data-i18n="art_board_badge">コスト削減 / MCPアプリ</span>
-          </div>
-          <h3 class="tool-title" data-i18n="art_board_title">MCPアプリ「ボード（ローカルAIスペース）」でコピペ画像・長文のトークン消費を抑える</h3>
-          <p class="tool-desc" data-i18n="art_board_desc">MCPサーバーでは防げないチャット欄へのコピペ画像や長文を「ボード」に貼り付け、「ボード」キーワードでローカルAIに前処理させてからクラウドAIへ渡す仕組みを紹介します。</p>
-          <div class="tool-actions">
-            <a id="link-art-board" href="article-mcp-app-board.html" class="btn btn-primary" data-i18n="art_read_btn">記事を読む</a>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div class="tool-card-header">
-            <span class="tool-badge" data-i18n="art_mini_badge">個人開発 / ミニツール</span>
-          </div>
-          <h3 class="tool-title" data-i18n="art_mini_title">個人利用のために作ったミニツール3選（AI Meeting / TVList / YouTube多言語字幕）</h3>
-          <p class="tool-desc" data-i18n="art_mini_desc">ローカルAI同士の自動会議ツール、番組編成期の録画重複チェック拡張機能、YouTube用二言語字幕ジェネレーターの開発メモを紹介します。</p>
-          <div class="tool-actions">
-            <a id="link-art-mini" href="article-personal-mini-tools.html" class="btn btn-primary" data-i18n="art_read_btn">記事を読む</a>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div class="tool-card-header">
-            <span class="tool-badge" data-i18n="art_ets2_badge">開発記録 / ETS2・ATS</span>
-          </div>
-          <h3 class="tool-title" data-i18n="art_ets2_title">ETS2 / ATS の走行位置をリアルタイムで Google マップに表示する「ETS2toGoogleMAP」開発記録</h3>
-          <p class="tool-desc" data-i18n="art_ets2_desc">Geminiへの最初の質問から、キャプチャ・解析DB・表示の3プロセス設計、アイスランドDLCでの試作、縮尺変動の壁、今後の全マップ対応展望までをまとめた開発記録です。</p>
-          <div class="tool-actions">
-            <a id="link-art-ets2" href="article-ets2-to-google-map.html" class="btn btn-primary" data-i18n="art_read_btn">記事を読む</a>
-          </div>
-        </article>
+      <!-- グループ1: ETS2toGoogleMAP 開発記録 -->
+      <div class="article-group">
+        <div class="article-group-header">
+          <h3 class="article-group-title" data-i18n="art_grp_ets2">ETS2toGoogleMAP 開発記録シリーズ</h3>
+          <span class="article-group-note" data-i18n="art_order_note">新しい順</span>
+        </div>
+        <div class="tools-grid">
+          <article class="tool-card">
+            <div class="tool-card-header article-card-header">
+              <div class="article-badges">
+                <span class="tool-badge" data-i18n="art_ets2_2_badge">開発記録 #2 / ETS2・ATS</span>
+                <span class="article-new-pill">NEW</span>
+              </div>
+              <time class="article-date" datetime="2026-12-10">2026-12-10</time>
+            </div>
+            <h3 class="tool-title" data-i18n="art_ets2_2_title">【ETS2toGoogleMAP 開発記録 #2】アイスランド95%完成から欧米全土へ！3,235都市の境界展開と「距離標識の逆算測位」</h3>
+            <p class="tool-desc" data-i18n="art_ets2_2_desc">アイスランド95%以上の完成から欧米全土（3,235都市）への展開、道路番号の落とし穴、局所縮尺キャッシュ、距離標識の逆算測位、配布用インストーラー整備と協力者募集の展望をまとめました。</p>
+            <div class="tool-actions">
+              <a id="link-art-ets2-2" href="article-ets2-to-google-map-2.html" class="btn btn-primary" data-i18n="art_read_btn">記事を読む</a>
+            </div>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-card-header article-card-header">
+              <span class="tool-badge" data-i18n="art_ets2_badge">開発記録 #1 / ETS2・ATS</span>
+              <time class="article-date" datetime="2026-11-25">2026-11-25</time>
+            </div>
+            <h3 class="tool-title" data-i18n="art_ets2_title">ETS2 / ATS の走行位置をリアルタイムで Google マップに表示する「ETS2toGoogleMAP」開発記録</h3>
+            <p class="tool-desc" data-i18n="art_ets2_desc">Geminiへの最初の質問から、キャプチャ・解析DB・表示の3プロセス設計、アイスランドDLCでの試作、縮尺変動の壁、今後の全マップ対応展望までをまとめた開発記録です。</p>
+            <div class="tool-actions">
+              <a id="link-art-ets2" href="article-ets2-to-google-map.html" class="btn btn-primary" data-i18n="art_read_btn">記事を読む</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- グループ2: ローカルAI・MCP コスト削減＆検証 -->
+      <div class="article-group">
+        <div class="article-group-header">
+          <h3 class="article-group-title" data-i18n="art_grp_ai">ローカルAI・MCP コスト削減＆検証</h3>
+          <span class="article-group-note" data-i18n="art_order_note">新しい順</span>
+        </div>
+        <div class="tools-grid">
+          <article class="tool-card">
+            <div class="tool-card-header article-card-header">
+              <span class="tool-badge" data-i18n="art_llm_cmp_badge">ローカルLLM / 実測比較</span>
+              <time class="article-date" datetime="2026-12-06">2026-12-06</time>
+            </div>
+            <h3 class="tool-title" data-i18n="art_llm_cmp_title">RTX 3060 12GBでGemma 4 26BとQwen 4 35Bを比較検証</h3>
+            <p class="tool-desc" data-i18n="art_llm_cmp_desc">VRAM 12GBのRTX 3060環境で最新MoEモデル2種をThinking ON条件で実測比較。生成速度、日本語の安定性、テトリス実動テスト、核戦争シミュレーションの回答差をまとめました。</p>
+            <div class="tool-actions">
+              <a id="link-art-llm-cmp" href="article-gemma4-vs-qwen4-rtx3060.html" class="btn btn-primary" data-i18n="art_read_btn">記事を読む</a>
+            </div>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-card-header article-card-header">
+              <span class="tool-badge" data-i18n="art_board_badge">コスト削減 / MCPアプリ</span>
+              <time class="article-date" datetime="2026-12-02">2026-12-02</time>
+            </div>
+            <h3 class="tool-title" data-i18n="art_board_title">MCPアプリ「ボード（ローカルAIスペース）」でコピペ画像・長文のトークン消費を抑える</h3>
+            <p class="tool-desc" data-i18n="art_board_desc">MCPサーバーでは防げないチャット欄へのコピペ画像や長文を「ボード」に貼り付け、「ボード」キーワードでローカルAIに前処理させてからクラウドAIへ渡す仕組みを紹介します。</p>
+            <div class="tool-actions">
+              <a id="link-art-board" href="article-mcp-app-board.html" class="btn btn-primary" data-i18n="art_read_btn">記事を読む</a>
+            </div>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-card-header article-card-header">
+              <span class="tool-badge" data-i18n="art_mcp_badge">コスト削減 / MCP</span>
+              <time class="article-date" datetime="2026-11-23">2026-11-23</time>
+            </div>
+            <h3 class="tool-title" data-i18n="art_mcp_title">Antigravity × ローカルAI（MCPサーバー）でコストダウンする方法</h3>
+            <p class="tool-desc" data-i18n="art_mcp_desc">ログ解析やコード検索などの大量テキスト処理をローカルLLM（Gemma 4 12B / LM Studio）に任せ、クラウドAIのトークン消費を約40〜70%抑えるハイブリッド開発手法と設定方法を解説します。</p>
+            <div class="tool-actions">
+              <a id="link-art-mcp" href="article-antigravity-local-ai-mcp.html" class="btn btn-primary" data-i18n="art_read_btn">記事を読む</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- グループ3: 個人開発・ミニツール -->
+      <div class="article-group">
+        <div class="article-group-header">
+          <h3 class="article-group-title" data-i18n="art_grp_mini">個人開発・ミニツール</h3>
+          <span class="article-group-note" data-i18n="art_order_note">新しい順</span>
+        </div>
+        <div class="tools-grid">
+          <article class="tool-card">
+            <div class="tool-card-header article-card-header">
+              <span class="tool-badge" data-i18n="art_mini_badge">個人開発 / ミニツール</span>
+              <time class="article-date" datetime="2026-11-24">2026-11-24</time>
+            </div>
+            <h3 class="tool-title" data-i18n="art_mini_title">個人利用のために作ったミニツール3選（AI Meeting / TVList / YouTube多言語字幕）</h3>
+            <p class="tool-desc" data-i18n="art_mini_desc">ローカルAI同士の自動会議ツール、番組編成期の録画重複チェック拡張機能、YouTube用二言語字幕ジェネレーターの開発メモを紹介します。</p>
+            <div class="tool-actions">
+              <a id="link-art-mini" href="article-personal-mini-tools.html" class="btn btn-primary" data-i18n="art_read_btn">記事を読む</a>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
