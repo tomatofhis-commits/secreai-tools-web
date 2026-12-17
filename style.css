@@ -2598,3 +2598,31 @@ button:focus-visible {
   font-weight: 700;
   letter-spacing: 0.04em;
 }
+
+/* --- Affiliate Banner (PR) --- */
+.ad-banner-section {
+  padding: 20px 0 32px;
+  background-color: var(--bg-base);
+}
+.ad-banner-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.ad-banner-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+.ad-banner-box {
+  max-width: 100%;
+  text-align: center;
+}
+.ad-banner-box img {
+  max-width: 100%;
+  height: auto;
+  display: inline-block;
+  border-radius: var(--radius-sm, 6px);
+}
