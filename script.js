@@ -617,3 +617,53 @@ window.addEventListener('click', (e) => {
     imageModal.style.display = 'none';
   }
 });
+
+// ソフマップ商品リンクのランダム表示（候補を追加・削除する場合はこの配列を編集）
+(function () {
+  const sofmapProducts = [
+    {
+      href: 'https://click.linksynergy.com/link?id=i0j1GMIZMGk&offerid=260508.37641102377519&type=2&murl=https%3A%2F%2Fwww.sofmap.com%2Fproduct_detail.aspx%3Fsku%3D102377519',
+      img: 'https://image.sofmap.com/images/product/large/4719331884345.jpg',
+      pixel: 'https://ad.linksynergy.com/fs-bin/show?id=i0j1GMIZMGk&bids=260508.37641102377519&type=2&subid=0'
+    },
+    {
+      href: 'https://click.linksynergy.com/link?id=i0j1GMIZMGk&offerid=260508.37641102294004&type=2&murl=https%3A%2F%2Fwww.sofmap.com%2Fproduct_detail.aspx%3Fsku%3D102294004',
+      img: 'https://image.sofmap.com/images/product/large/2000594205025.jpg',
+      pixel: 'https://ad.linksynergy.com/fs-bin/show?id=i0j1GMIZMGk&bids=260508.37641102294004&type=2&subid=0'
+    },
+    {
+      href: 'https://click.linksynergy.com/link?id=i0j1GMIZMGk&offerid=260508.37641102293904&type=2&murl=https%3A%2F%2Fwww.sofmap.com%2Fproduct_detail.aspx%3Fsku%3D102293904',
+      img: 'https://image.sofmap.com/images/product/large/2000594105028.jpg',
+      pixel: 'https://ad.linksynergy.com/fs-bin/show?id=i0j1GMIZMGk&bids=260508.37641102293904&type=2&subid=0'
+    },
+    {
+      href: 'https://click.linksynergy.com/link?id=i0j1GMIZMGk&offerid=260508.37641102294022&type=2&murl=https%3A%2F%2Fwww.sofmap.com%2Fproduct_detail.aspx%3Fsku%3D102294022',
+      img: 'https://image.sofmap.com/images/product/large/2000594223029.jpg',
+      pixel: 'https://ad.linksynergy.com/fs-bin/show?id=i0j1GMIZMGk&bids=260508.37641102294022&type=2&subid=0'
+    },
+    {
+      href: 'https://click.linksynergy.com/link?id=i0j1GMIZMGk&offerid=260508.37641102294015&type=2&murl=https%3A%2F%2Fwww.sofmap.com%2Fproduct_detail.aspx%3Fsku%3D102294015',
+      img: 'https://image.sofmap.com/images/product/large/2000594216021.jpg',
+      pixel: 'https://ad.linksynergy.com/fs-bin/show?id=i0j1GMIZMGk&bids=260508.37641102294015&type=2&subid=0'
+    }
+  ];
+
+  function applyRandomSofmapProduct() {
+    const cards = document.querySelectorAll('.ad-product-card');
+    if (!cards.length || !sofmapProducts.length) return;
+    cards.forEach((card) => {
+      const item = sofmapProducts[Math.floor(Math.random() * sofmapProducts.length)];
+      card.href = item.href;
+      const thumbImg = card.querySelector('.ad-product-thumb img');
+      if (thumbImg) thumbImg.src = item.img;
+      const pixelImg = card.querySelector('.ad-tracking-pixel');
+      if (pixelImg) pixelImg.src = item.pixel;
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyRandomSofmapProduct);
+  } else {
+    applyRandomSofmapProduct();
+  }
+})();
