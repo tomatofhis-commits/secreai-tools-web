@@ -173,6 +173,9 @@ const translations = {
     tool_mynewsreader_desc: "ローカルLLM（Ollama / LM Studio等）と連携するWindows向け自作RSSニュースリーダー。膨大なニュースフィードをAIが自動要約し、毎日の情報収集を効率化します。",
     chrome_yt_desc: "Chromeサイドパネルで1〜4画面のYouTube動画を同時再生＆自動連続再生できる拡張機能。登録チャンネルやRSSからのリスト自動生成、未視聴・日付フィルタ、省メモリLiteモードに対応しています。",
     chrome_4v_desc: "1つのブラウザタブ内で最大4つの動画（YouTube、ニコニコ動画、Twitch、Vimeo等）を同時視聴できるマルチ画面ビューア。4種のレイアウト切替と省メモリLiteモードに対応しています。",
+    tool_neon_desc: "AIに14回の指示・実稼働約10分で制作した全100ステージのブロック崩し。AI補助バー搭載、25種の配置パターン＆動く障害物、「無制限成長」「成長制限」の2モードをブラウザ上でそのまま遊べます。",
+    tool_play_btn: "今すぐ遊ぶ →",
+    tool_column_btn: "開発コラム",
     link_webstore: "Chrome ウェブストアで見る →",
     tool_detail_btn: "紹介ページを見る →",
     link_webstore_short: "Chrome ウェブストア",
@@ -211,7 +214,10 @@ const translations = {
     art_grp_ets2: "ETS2toGoogleMAP 開発記録シリーズ",
     art_grp_ai: "ローカルAI・MCP コスト削減＆検証",
     art_grp_mini: "個人開発・ミニツール",
-    art_order_note: "新しい順"
+    art_order_note: "新しい順",
+    art_neon_badge: "個人開発 / ミニゲーム",
+    art_neon_title: "AIに14回の指示・実稼働約10分で全100ステージのブロック崩し「ネオンブレイカー」を作らせた開発記録",
+    art_neon_desc: "外部ライブラリなしの3ファイル構成で全100ステージのブロック崩しを制作した記録。全14回の指示と所要時間、BFS詰み防止やバランス調整の過程をまとめました。そのままブラウザで遊べます。"
   },
 
   en: {
@@ -387,6 +393,9 @@ const translations = {
     tool_mynewsreader_desc: "Self-hosted Windows RSS news reader powered by Local LLMs (Ollama / LM Studio) that automatically summarizes daily news feeds.",
     chrome_yt_desc: "Google Chrome side-panel extension for 1–4 screen YouTube playback and auto-generated playlists from subscriptions or RSS feeds, with unwatched/date filters and a memory-saving Lite mode.",
     chrome_4v_desc: "Multi-screen viewer Chrome extension for watching up to 4 videos (YouTube, Nico Nico, Twitch, Vimeo, etc.) in one tab, featuring 4 flexible layouts and a memory-saving Lite (Embed) mode.",
+    tool_neon_desc: "A 100-stage brick breaker built in 14 prompts (~10 min of AI coding). Features an AI assistant paddle, 25 stage patterns, moving obstacles, and Unlimited/Limited growth modes—playable right in your browser.",
+    tool_play_btn: "Play Now →",
+    tool_column_btn: "Dev Column",
     link_webstore: "View on Chrome Web Store →",
     tool_detail_btn: "View Details →",
     link_webstore_short: "Chrome Web Store",
@@ -425,7 +434,10 @@ const translations = {
     art_grp_ets2: "ETS2toGoogleMAP Dev Log Series",
     art_grp_ai: "Local AI & MCP Cost-Saving / Benchmarks",
     art_grp_mini: "Indie Dev & Mini Tools",
-    art_order_note: "Newest first"
+    art_order_note: "Newest first",
+    art_neon_badge: "Indie Dev / Mini Game",
+    art_neon_title: "Building a 100-Stage AI-Assisted Brick Breaker in 14 Prompts (~10 Min of AI Work)",
+    art_neon_desc: "Full dev log of Neon Breaker: all 14 prompts, AI coding times, BFS anti-softlock generation, and balance tweaks. Playable right in your browser."
   }
 };
 
@@ -445,7 +457,8 @@ const BILINGUAL_PAGES = [
   'article-antigravity-local-ai-mcp',
   'article-personal-mini-tools',
   'article-ets2-to-google-map',
-  'article-ets2-to-google-map-2'
+  'article-ets2-to-google-map-2',
+  'article-ai-neon-breaker'
 ];
 
 let currentLang = 'ja';
@@ -508,6 +521,8 @@ function updateLanguage(lang) {
   setHrefIfExists('link-art-mini', lang === 'ja' ? 'article-personal-mini-tools.html' : 'article-personal-mini-tools-en.html');
   setHrefIfExists('link-art-ets2', lang === 'ja' ? 'article-ets2-to-google-map.html' : 'article-ets2-to-google-map-en.html');
   setHrefIfExists('link-art-ets2-2', lang === 'ja' ? 'article-ets2-to-google-map-2.html' : 'article-ets2-to-google-map-2-en.html');
+  setHrefIfExists('link-art-neon-breaker', lang === 'ja' ? 'article-ai-neon-breaker.html' : 'article-ai-neon-breaker-en.html');
+  setHrefIfExists('link-neon-column', lang === 'ja' ? 'article-ai-neon-breaker.html' : 'article-ai-neon-breaker-en.html');
 
   const aboutHref = lang === 'ja' ? 'about.html' : 'about-en.html';
   const contactHref = lang === 'ja' ? 'contact.html' : 'contact-en.html';

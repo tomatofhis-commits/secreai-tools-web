@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ネオンブレイカー - AI補助ブロック崩し | SecreAI &amp; Tools</title>
+  <link rel="icon" href="../../image/NeonBreaker.ico" type="image/x-icon" />
+  <meta name="description" content="AIに14回の指示・実稼働約10分で制作した全100ステージのブラウザブロック崩し「ネオンブレイカー」。AI補助バー搭載、2つの成長モードで今すぐ遊べます。" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="title-group">
+        <h1>ネオンブレイカー</h1>
+        <p class="subtitle">AI補助バー搭載ブロック崩し</p>
+      </div>
+      <div class="controls-bar">
+        <a href="../../article-ai-neon-breaker.html" class="ctrl-btn" style="text-decoration:none;">開発コラム</a>
+        <a href="../../index.html" class="ctrl-btn" style="text-decoration:none;">サイトへ戻る</a>
+        <button id="btnPause" class="ctrl-btn" type="button">一時停止</button>
+        <button id="btnMute" class="ctrl-btn" type="button">音: ON</button>
+        <button id="btnRestart" class="ctrl-btn primary" type="button">最初から</button>
+      </div>
+    </header>
+
+    <main class="main-layout">
+      <section class="stage-panel">
+        <div class="hud-strip">
+          <div class="hud-item">
+            <span class="hud-label">スコア</span>
+            <span id="hudScore" class="hud-value">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">ハイスコア</span>
+            <span id="hudBest" class="hud-value">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">ステージ</span>
+            <span id="hudStage" class="hud-value">1</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">残機</span>
+            <span id="hudLives" class="hud-value">3</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">AIセーブ</span>
+            <span id="hudAiSaves" class="hud-value accent-ai">0</span>
+          </div>
+        </div>
+
+        <div class="canvas-frame">
+          <canvas id="gameCanvas" width="640" height="720"></canvas>
+          <div id="overlay" class="overlay visible">
+            <div class="overlay-card">
+              <h2 id="overlayTitle">ネオンブレイカー</h2>
+              <p id="overlayDesc">
+                自分のバーと少し下の「AI補助バー」でボールを守り、すべてのネオンブロックを破壊しよう！<br />
+                落ちてくるカプセルアイテムで自分やAIを強化できます。
+              </p>
+              <div id="modeSelector" class="mode-selector">
+                <button id="modeUnlimited" class="mode-btn active" type="button">
+                  <span class="mode-title">無制限成長モード</span>
+                  <span class="mode-desc">上限なし。後半は超高速化しAIが主役になる</span>
+                </button>
+                <button id="modeLimited" class="mode-btn" type="button">
+                  <span class="mode-title">成長制限モード</span>
+                  <span class="mode-desc">速度・幅に上限あり。人間操作が主役になる</span>
+                </button>
+              </div>
+              <button id="btnStart" class="start-btn" type="button">ゲームスタート</button>
+              <p class="overlay-hint">マウス移動 または ← / → (A / D) で操作 ・ クリック / Space で発射</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <div class="card">
+          <h2>強化ステータス</h2>
+          <div class="stat-row">
+            <span>モード</span>
+            <span id="statMode">無制限成長</span>
+          </div>
+          <div class="status-group">
+            <h3>自分のバー</h3>
+            <div class="stat-row">
+              <span>バー幅</span>
+              <span id="statPlayerWidth">114</span>
+            </div>
+            <div id="playerBuffs" class="buff-list">
+              <span class="buff-empty">なし</span>
+            </div>
+          </div>
+          <div class="status-group">
+            <h3>AI補助バー（初期は長さ・速度1/3）</h3>
+            <div class="stat-row">
+              <span>AIバー幅</span>
+              <span id="statAiWidth">38</span>
+            </div>
+            <div class="stat-row">
+              <span>AI速度レベル</span>
+              <span id="statAiLevel">Lv.1</span>
+            </div>
+            <div id="aiBuffs" class="buff-list">
+              <span class="buff-empty">通常稼働</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>アイテム一覧</h2>
+          <p class="legend-note">どちらのバーで拾っても発動します</p>
+          <ul class="legend-list">
+            <li><span class="pill p-expand">拡張</span>自分のバーが長くなる</li>
+            <li><span class="pill p-multi">分裂</span>ボールが増える（最大+3）</li>
+            <li><span class="pill p-pierce">貫通</span>8秒間ブロックを貫通</li>
+            <li><span class="pill p-slow">減速</span>8秒間ボールが少し遅くなる</li>
+            <li><span class="pill p-laser">レーザー</span>10秒間レーザー発射可能</li>
+            <li><span class="pill p-life">残機+1</span>残機が1増える（各ステージ1個）</li>
+            <li><span class="pill a-expand">AI拡張</span>AIバーが長くなる</li>
+            <li><span class="pill a-speed">AI加速</span>AIの速度・精度が上昇</li>
+            <li><span class="pill a-awake">AI覚醒</span>10秒間AIが超強化</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>操作方法</h2>
+          <ul class="help-list">
+            <li><kbd>マウス</kbd> / <kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd>：バー移動</li>
+            <li><kbd>クリック</kbd> / <kbd>Space</kbd>：発射・レーザー</li>
+            <li><kbd>P</kbd>：一時停止 / 再開</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

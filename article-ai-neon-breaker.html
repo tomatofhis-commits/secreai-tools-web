@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIに14回の指示・実稼働約10分で全100ステージのブロック崩し「ネオンブレイカー」を作らせた開発記録 | SecreAI &amp; Tools</title>
+  <meta name="description" content="外部ライブラリなし・HTML/CSS/JSの3ファイルだけで全100ステージのブロック崩し「ネオンブレイカー」をAIに制作させた記録。実際に出した14回の指示と所要時間、詰み防止BFSやバランス調整の過程をまとめて紹介します。">
+  <link rel="canonical" href="https://amachi-tools.win/article-ai-neon-breaker.html">
+  <link rel="alternate" hreflang="ja" href="https://amachi-tools.win/article-ai-neon-breaker.html">
+  <link rel="alternate" hreflang="en" href="https://amachi-tools.win/article-ai-neon-breaker-en.html">
+  <link rel="alternate" hreflang="x-default" href="https://amachi-tools.win/article-ai-neon-breaker.html">
+  <link rel="icon" href="image/SecreAIicon1.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7695104877965082" crossorigin="anonymous"></script>
+  <style>
+    .article-meta {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      color: var(--text-muted, #94a3b8);
+    }
+    .article-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .play-cta-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(99, 102, 241, 0.18));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin: 22px 0 28px;
+    }
+    .play-cta-box p {
+      margin: 0;
+      line-height: 1.6;
+    }
+    .play-cta-btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      color: #fff;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.35);
+      white-space: nowrap;
+    }
+    .play-cta-btn:hover {
+      filter: brightness(1.1);
+    }
+    .toc-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin: 22px 0 30px;
+    }
+    .toc-title {
+      font-weight: 700;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+    .toc-list {
+      margin: 0;
+      padding-left: 20px;
+      line-height: 1.9;
+    }
+    .callout-box {
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 4px solid #38bdf8;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 22px 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 20px 0 26px;
+    }
+    .stat-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+    .stat-card .stat-num {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #7dd3fc;
+      margin-bottom: 4px;
+    }
+    .stat-card .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted, #94a3b8);
+    }
+    .timeline-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0 26px;
+      font-size: 0.9rem;
+    }
+    .timeline-table th,
+    .timeline-table td {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.6;
+    }
+    .timeline-table th {
+      background: rgba(255, 255, 255, 0.06);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .timeline-table .col-num {
+      white-space: nowrap;
+      font-weight: 700;
+      color: #7dd3fc;
+    }
+    .timeline-table .col-time {
+      white-space: nowrap;
+      font-size: 0.84rem;
+      color: var(--text-muted, #94a3b8);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <img src="image/SecreAIicon1.png" alt="SecreAI Icon" class="nav-logo-img">
+        <span><span class="logo-accent">SecreAI</span> &amp; Tools</span>
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html">トップページ</a>
+        <a href="index.html#tools">公開ツール一覧</a>
+        <a href="index.html#articles" class="nav-active">記事・コラム</a>
+        <a href="about.html">運営者情報</a>
+        <a href="contact.html">お問い合わせ</a>
+        <div class="lang-switcher">
+          <button id="lang-btn" class="lang-btn" aria-label="Switch Language" onclick="location.href='article-ai-neon-breaker-en.html'">
+            <span class="lang-code">JA / EN</span>
+            <span id="current-lang-text">English</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Top Affiliate Banner (PR) -->
+  <div class="ad-banner-section ad-banner-top" aria-label="PR">
+    <div class="container ad-banner-container">
+      <span class="ad-banner-label">PR</span>
+      <div class="ad-banner-box">
+        <a target="_blank" rel="noopener noreferrer" href="https://click.linksynergy.com/fs-bin/click?id=i0j1GMIZMGk&offerid=260508.594&type=4&subid=0"><img alt="ソフマップ・ドットコム" border="0" src="https://www.sofmap.com/ec/contents/new/ga/storm/main/bto_1200x120.png"></a><img class="ad-tracking-pixel" border="0" width="1" height="1" src="https://ad.linksynergy.com/fs-bin/show?id=i0j1GMIZMGk&bids=260508.594&type=4&subid=0" alt="">
+      </div>
+    </div>
+  </div>
+
+  <section class="section legal-section">
+    <div class="container">
+      <div class="legal-card">
+        <div class="legal-content">
+          <div class="article-meta">
+            <span class="article-tag">個人開発 / ミニゲーム</span>
+            <span class="article-tag">AI開発記録</span>
+            <time datetime="2026-12-26">2026年12月26日</time>
+          </div>
+          <h1>AIに14回の指示・実稼働約10分で全100ステージのブロック崩し「ネオンブレイカー」を作らせた開発記録</h1>
+
+          <div class="play-cta-box">
+            <p><strong>ブラウザでそのまま遊べます！</strong><br>インストール不要。マウス・キーボード対応、2つの成長モードを搭載。</p>
+            <a href="games/neon-breaker/index.html" class="play-cta-btn">今すぐ「ネオンブレイカー」を遊ぶ →</a>
+          </div>
+
+          <p>
+            「AI補助バーが付いたブロック崩しを作ってほしい」——そんなシンプルな一言から始まった個人開発が、
+            2日間・計14回のやり取りを経て、<strong>全100ステージ・25種類の配置パターン・動く障害物・2つのゲームモード</strong>を備えたブラウザゲーム
+            <strong>「ネオンブレイカー」</strong>として完成しました。
+          </p>
+          <p>
+            本記事では、実際の開発ログ（会話タイムスタンプ）をもとに、<strong>どのような指示をどの順番で出し、AIがどれくらいの時間で実装したのか</strong>を包み隠さずまとめます。
+          </p>
+
+          <div class="toc-box">
+            <div class="toc-title">目次</div>
+            <ol class="toc-list">
+              <li><a href="#overview">どんなゲームが完成したか</a></li>
+              <li><a href="#stats">制作データまとめ（回数・時間・構成）</a></li>
+              <li><a href="#timeline">全14回の指示と進化のタイムライン</a></li>
+              <li><a href="#highlights">開発中に起きた印象的なエピソード</a></li>
+              <li><a href="#tips">AIと二人三脚でゲームを作って分かったコツ</a></li>
+            </ol>
+          </div>
+
+          <h2 id="overview">1. どんなゲームが完成したか</h2>
+          <p>
+            「ネオンブレイカー」は、外部ライブラリを一切使わない Pure HTML / CSS / JavaScript（Canvas 2D + Web Audio API）で作られたブロック崩しゲームです。主な特徴は以下の通りです。
+          </p>
+          <ul>
+            <li><strong>自分のバー × AI補助バーの2段構成</strong>：自分のバーの少し下に、初期サイズ・速度が1/3のAI補助バーが配置されています。自分が逃したボールをAIが救う（AIセーブ）と効果音と演出が発生します。</li>
+            <li><strong>全100ステージ・25種類の配置パターン</strong>：「⊿」型、「？」型、「★」型、「∞」型など25の基本形状を周回反転と組み合わせ、後半は破壊不能の移動ガードやスライド行も登場します。</li>
+            <li><strong>2つの成長モードを選択可能</strong>：
+              <ul>
+                <li><strong>無制限成長モード</strong>：幅・速度の上限なし。後半は人間の反応速度を超え、AIが主役になります。</li>
+                <li><strong>成長制限モード</strong>：ボール最高速度＝AI最高速度＝人間の反応速度（`7.8 px/frame`）に設定し、最後まで人間操作が主役になります。</li>
+              </ul>
+            </li>
+            <li><strong>全9種類のアイテム</strong>：拡張・分裂・貫通・減速・中央砲台レーザー・各ステージ1個限定の<code>残機+1</code>に加え、AI拡張・AI加速・AI覚醒などAI側を育てるアイテムも落下します。</li>
+            <li><strong>ネオン発光＆衝撃波エフェクト</strong>：ボールやレーザーが当たったブロックが白く光り、周囲にネオンリングが広がります。効果音もWeb Audio APIでリアルタイム合成しています。</li>
+          </ul>
+
+          <h2 id="stats">2. 制作データまとめ（回数・時間・構成）</h2>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-num">14回</span>
+              <span class="stat-label">総指示回数（初回1＋改善13）</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num">約9分30秒</span>
+              <span class="stat-label">AIの実稼働時間合計</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num">約24時間43分</span>
+              <span class="stat-label">テストプレイ・休憩含む経過時間</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num">3ファイル</span>
+              <span class="stat-label">HTML / CSS / JS（依存ゼロ）</span>
+            </div>
+          </div>
+
+          <div class="callout-box">
+            <strong>ポイント：</strong> AIが実際にコードを生成・編集・構文チェックしていた時間は、<strong>全14回合計でもわずか約9分30秒</strong>でした。残りの時間は、人間が実際にテストプレイをして「ここがストレス」「ここが詰む」「もっとこうしたい」と感じた点を言語化してフィードバックする時間です。
+          </div>
+
+          <h2 id="timeline">3. 全14回の指示と進化のタイムライン</h2>
+          <p>
+            最初のプロトタイプは <strong>1分36秒</strong> で完成し、そこからテストプレイを繰り返しながら13回の改善指示を重ねました（時刻はすべて日本時間）。
+          </p>
+
+          <table class="timeline-table">
+            <thead>
+              <tr>
+                <th>回</th>
+                <th>時刻 / AI稼働</th>
+                <th>出した指示（要旨）</th>
+                <th>AIの実装内容</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-num">#1</td>
+                <td class="col-time">12/25 02:05<br>（1分36秒）</td>
+                <td>自分のバーと1/3サイズ・速度のAI補助バーがある3D風ブロック崩し。アイテムで自分やAIが強化される。</td>
+                <td>外部依存なしの3ファイル構成で初回版を構築。5ステージ・8種アイテム・Web Audio API効果音を実装。</td>
+              </tr>
+              <tr>
+                <td class="col-num">#2</td>
+                <td class="col-time">12/25 02:17<br>（1分23秒）</td>
+                <td>既存ゲーム名だと問題があるので改名。ステージ4からフィールド拡大。破壊不能の黒ブロックを追加。AIの上限を確認。</td>
+                <td>「ネオンブレイカー3D」に改名。ステージ4以降で幅拡大、金属リベット付き破壊不能ブロックを追加し、上限値を回答。</td>
+              </tr>
+              <tr>
+                <td class="col-num">#3</td>
+                <td class="col-time">12/25 02:22<br>（28秒）</td>
+                <td>フィールドをどんどん広くして、幅と速度の上限をなくす。</td>
+                <td>ステージ4以降 <code>+80px</code> ずつ継続拡大に変更。プレイヤー幅・AI幅・AI速度レベルの上限を撤廃。</td>
+              </tr>
+              <tr>
+                <td class="col-num">#4</td>
+                <td class="col-time">12/25 02:36<br>（30秒）</td>
+                <td>自分拡張とAI加速の割合を小さく。最初から縦に入りきるようにして、拡大時はブロックやバーが小さく見えるように。</td>
+                <td>拡張量を <code>+22px→+10px</code>、AI加速率を <code>+42%→+16%</code> に調整。Canvasをビューポート内に収めるCSSに変更。</td>
+              </tr>
+              <tr>
+                <td class="col-num">#5</td>
+                <td class="col-time">12/25 02:54<br>（42秒）</td>
+                <td>AIが真ん中で受けて左右に行きにくい。縦方向にも拡張。ブロック配置に「⊿」「？」型などを追加。</td>
+                <td>AI反射時に左右へ角度を振るロジックを導入。アスペクト比維持で縦横同時拡大に変更し、8パターンへ拡張。</td>
+              </tr>
+              <tr>
+                <td class="col-num">#6</td>
+                <td class="col-time">12/25 03:01<br>（54秒）</td>
+                <td>全100ステージくらいで後半ほど複雑に。各ステージ1個だけ残機+1アイテムを出す。</td>
+                <td>16パターン＋ハッシュによる後半複雑化を実装。各ステージに1個だけ仕込む <code>残機+1</code> カプセルを追加。</td>
+              </tr>
+              <tr>
+                <td class="col-num">#7</td>
+                <td class="col-time">12/25 03:06<br>（1分00秒）</td>
+                <td>似たステージを減らし、動くブロックや動く破壊不能ブロックを導入。マウス枠外停止とキー競合を解消。</td>
+                <td>25パターン＋周回反転、ステージ8以降の移動ガード、15以降のスライド行を追加。<code>window</code>監視と操作モード分離で競合解消。</td>
+              </tr>
+              <tr>
+                <td class="col-num">#8</td>
+                <td class="col-time">12/25 03:29<br>（23秒）</td>
+                <td>ステージ8くらいでAIバーが広くなりすぎる。追加幅+400pxで出現率を最小（各ステージ1〜2個）に。</td>
+                <td>追加幅に応じた動的ウェイト減衰式を導入し、<code>+400px</code> 以上は各ステージ最大2個に制限。</td>
+              </tr>
+              <tr>
+                <td class="col-num">#9</td>
+                <td class="col-time">12/25 04:13<br>（21秒）</td>
+                <td>破壊不能ブロックの上面で真上に跳ね返ると無限上下ループになるので必ず角度を付ける。</td>
+                <td>垂直・水平ループ防止ヘルパー <code>ensureBallAngle()</code> を追加。</td>
+              </tr>
+              <tr>
+                <td class="col-num">#10</td>
+                <td class="col-time">12/25 04:32<br>（13秒）</td>
+                <td>自分もAIも幅400pxを超えたら増加量は+1pxに。</td>
+                <td><code>400px</code> 以上のとき <code>p_expand</code> / <code>a_expand</code> の増加量を <code>+1px</code> に変更。</td>
+              </tr>
+              <tr>
+                <td class="col-num">#11</td>
+                <td class="col-time">12/25 14:18<br>（45秒）</td>
+                <td>ステージ43で4方向を破壊不能に囲まれたブロックが出た。ボール速度を今の1/2から破壊ごとに加速。</td>
+                <td>4方向BFSによる到達性保証 <code>ensureReachableBlocks()</code> を実装。破壊ごとに加速する速度システムを導入。</td>
+              </tr>
+              <tr>
+                <td class="col-num">#12</td>
+                <td class="col-time">12/26 02:25<br>（44秒）</td>
+                <td>ボール落下時は速度リセット。開始時に「無制限成長モード」と「成長制限モード」を選べるように。</td>
+                <td>2モードの選択UIを追加し、制限モードではボール・AIの最高速度を人間の操作速度に統一。</td>
+              </tr>
+              <tr>
+                <td class="col-num">#13</td>
+                <td class="col-time">12/26 02:28<br>（29秒）</td>
+                <td>無制限モードでAIバー幅が380pxくらいから伸びにくくなる理由の確認。Lv80以降はAI加速の出現率を下げる。</td>
+                <td>減衰式が <code>380px</code> 時点で最小ウェイト <code>2.5</code> に張り付いていた原因を特定・解説し、Lv80以降の加速率低下を反映。</td>
+              </tr>
+              <tr>
+                <td class="col-num">#14</td>
+                <td class="col-time">12/26 02:48<br>（37秒）</td>
+                <td>レーザーを中央発射＋砲台描画に。衝突時のネオン発光を追加。タイトルから「3D」を抜く。</td>
+                <td>「ネオンブレイカー」に最終改名。中央砲台・二重光線レーザー・ブロック発光＆衝撃波リングを追加して完成。</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2 id="highlights">4. 開発中に起きた印象的なエピソード</h2>
+          <ul>
+            <li><strong>ステージ43の「詰み」をBFSで根本解決</strong>：テストプレイ中に「4方向を破壊不能ブロックで囲まれたブロック」を発見して伝えたところ、AIはそのステージだけを直すのではなく、<strong>外周から4方向BFS（幅優先探索）で到達性をチェックし、孤立があれば隣接ブロックを自動開口する</strong>仕組みを実装しました。これにより全100ステージで詰みが起きなくなりました。</li>
+            <li><strong>「380pxくらいから伸びが遅い気がする」の正体</strong>：自分では400pxを超えたときに+1pxになるルールを入れていたのに、実際には380px付近で成長が鈍化していました。AIに計算式を見直させると、出現率の減衰カーブが追加幅+342pxの時点で下限ウェイトに張り付いていたことが判明しました。</li>
+            <li><strong>操作性のストレスを言語化するだけで改善</strong>：「マウスが枠外に行くと止まる」「キー操作と競合する」という感覚的な不満をそのまま伝えるだけで、<code>mousemove</code> の監視対象を <code>window</code> に変更し、操作モードを自動分離する実装が1分で仕上がりました。</li>
+          </ul>
+
+          <h2 id="tips">5. AIと二人三脚でゲームを作って分かったコツ</h2>
+          <ol>
+            <li><strong>最初は完璧な仕様書を書かず、1分半で動くものを作る</strong>：細かいゲームバランスは実際に触ってみないと分かりません。まずは最小限の指示で動くプロトタイプを出し、そこから育てていく方が圧倒的に速いです。</li>
+            <li><strong>バグや違和感は「起きた現象」をそのまま伝える</strong>：「ステージ43で囲まれた」「380pxくらいで遅くなった」など、遊んで気づいた具体的な数字や現象を投げるだけで、AIが原因のアルゴリズムごと修正してくれます。</li>
+            <li><strong>最後に「自分なりの遊び心」を足す</strong>：今回で言えば「無制限成長モードでAIが主役になっていく面白さ」や「中央砲台＋ネオン発光」など、人間側のアイデアがそのままゲームの個性になります。</li>
+          </ol>
+
+          <div class="play-cta-box">
+            <p><strong>14回の指示で生まれた手触りをぜひ体験してみてください。</strong><br>まずは「成長制限モード」と「無制限成長モード」の遊び比べがおすすめです。</p>
+            <a href="games/neon-breaker/index.html" class="play-cta-btn">「ネオンブレイカー」をプレイする →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Affiliate Link (PR) -->
+  <div class="ad-product-section" aria-label="PR">
+    <div class="container">
+      <a class="ad-product-card" target="_blank" rel="noopener noreferrer" href="https://click.linksynergy.com/link?id=i0j1GMIZMGk&offerid=260508.37641102377519&type=2&murl=https%3A%2F%2Fwww.sofmap.com%2Fproduct_detail.aspx%3Fsku%3D102377519">
+        <div class="ad-product-thumb">
+          <img border="0" src="https://image.sofmap.com/images/product/large/4719331884345.jpg" alt="ソフマップ・ドットコム 商品画像">
+        </div>
+        <div class="ad-product-info">
+          <span class="ad-product-meta">PR · ソフマップ・ドットコム</span>
+          <span class="ad-product-title">おすすめPCパーツ・関連アイテム</span>
+          <span class="ad-product-cta">ソフマップで詳細を見る →</span>
+        </div>
+        <img class="ad-tracking-pixel" border="0" width="1" height="1" src="https://ad.linksynergy.com/fs-bin/show?id=i0j1GMIZMGk&bids=260508.37641102377519&type=2&subid=0" alt="">
+      </a>
+    </div>
+  </div>
+  <!-- Affiliate Banner (PR) -->
+  <div class="ad-banner-section" aria-label="PR">
+    <div class="container ad-banner-container">
+      <span class="ad-banner-label">PR</span>
+      <div class="ad-banner-box">
+        <a target='new' href="https://click.linksynergy.com/fs-bin/click?id=i0j1GMIZMGk&offerid=946283.44&subid=0&type=4"><IMG border="0" alt="楽天市場" src="https://ad.linksynergy.com/fs-bin/show?id=i0j1GMIZMGk&bids=946283.44&subid=0&type=4&gridnum=0"></a>
+      </div>
+    </div>
+  </div>
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-info">
+        <p class="footer-title">SecreAI &amp; Tools</p>
+        <p class="footer-sub">開発・運営：amachi | 無料AI・配信支援・便利ツール公式サイト</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">トップページ</a>
+        <a href="about.html">運営者情報</a>
+        <a href="contact.html">お問い合わせ</a>
+        <a href="privacy.html">プライバシーポリシー</a>
+        <a href="disclaimer.html">免責事項</a>
+      </div>
+      <div class="footer-copy">
+        <p>&copy; 2026 amachi. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

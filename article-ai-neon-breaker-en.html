@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Building a 100-Stage AI-Assisted Brick Breaker in 14 Prompts (~10 Min of AI Work) | SecreAI &amp; Tools</title>
+  <meta name="description" content="How I built Neon Breaker — a zero-dependency 100-stage browser brick breaker with an AI assistant paddle — using 14 prompts and ~9.5 minutes of actual AI coding time.">
+  <link rel="canonical" href="https://amachi-tools.win/article-ai-neon-breaker-en.html">
+  <link rel="alternate" hreflang="ja" href="https://amachi-tools.win/article-ai-neon-breaker.html">
+  <link rel="alternate" hreflang="en" href="https://amachi-tools.win/article-ai-neon-breaker-en.html">
+  <link rel="alternate" hreflang="x-default" href="https://amachi-tools.win/article-ai-neon-breaker.html">
+  <link rel="icon" href="image/SecreAIicon1.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7695104877965082" crossorigin="anonymous"></script>
+  <style>
+    .article-meta {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      color: var(--text-muted, #94a3b8);
+    }
+    .article-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .play-cta-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(99, 102, 241, 0.18));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin: 22px 0 28px;
+    }
+    .play-cta-box p {
+      margin: 0;
+      line-height: 1.6;
+    }
+    .play-cta-btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      color: #fff;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.35);
+      white-space: nowrap;
+    }
+    .play-cta-btn:hover {
+      filter: brightness(1.1);
+    }
+    .toc-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin: 22px 0 30px;
+    }
+    .toc-title {
+      font-weight: 700;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+    .toc-list {
+      margin: 0;
+      padding-left: 20px;
+      line-height: 1.9;
+    }
+    .callout-box {
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 4px solid #38bdf8;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 22px 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 20px 0 26px;
+    }
+    .stat-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+    .stat-card .stat-num {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #7dd3fc;
+      margin-bottom: 4px;
+    }
+    .stat-card .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted, #94a3b8);
+    }
+    .timeline-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0 26px;
+      font-size: 0.9rem;
+    }
+    .timeline-table th,
+    .timeline-table td {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.6;
+    }
+    .timeline-table th {
+      background: rgba(255, 255, 255, 0.06);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .timeline-table .col-num {
+      white-space: nowrap;
+      font-weight: 700;
+      color: #7dd3fc;
+    }
+    .timeline-table .col-time {
+      white-space: nowrap;
+      font-size: 0.84rem;
+      color: var(--text-muted, #94a3b8);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <img src="image/SecreAIicon1.png" alt="SecreAI Icon" class="nav-logo-img">
+        <span><span class="logo-accent">SecreAI</span> &amp; Tools</span>
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html">Home</a>
+        <a href="index.html#tools">Tools</a>
+        <a href="index.html#articles" class="nav-active">Articles</a>
+        <a href="about-en.html">About</a>
+        <a href="contact-en.html">Contact</a>
+        <div class="lang-switcher">
+          <button id="lang-btn" class="lang-btn" aria-label="Switch Language" onclick="location.href='article-ai-neon-breaker.html'">
+            <span class="lang-code">EN / JA</span>
+            <span id="current-lang-text">日本語</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Top Affiliate Banner (PR) -->
+  <div class="ad-banner-section ad-banner-top" aria-label="PR">
+    <div class="container ad-banner-container">
+      <span class="ad-banner-label">PR</span>
+      <div class="ad-banner-box">
+        <a target="_blank" rel="noopener noreferrer" href="https://click.linksynergy.com/fs-bin/click?id=i0j1GMIZMGk&offerid=260508.594&type=4&subid=0"><img alt="ソフマップ・ドットコム" border="0" src="https://www.sofmap.com/ec/contents/new/ga/storm/main/bto_1200x120.png"></a><img class="ad-tracking-pixel" border="0" width="1" height="1" src="https://ad.linksynergy.com/fs-bin/show?id=i0j1GMIZMGk&bids=260508.594&type=4&subid=0" alt="">
+      </div>
+    </div>
+  </div>
+
+  <section class="section legal-section">
+    <div class="container">
+      <div class="legal-card">
+        <div class="legal-content">
+          <div class="article-meta">
+            <span class="article-tag">Indie Dev / Mini Game</span>
+            <span class="article-tag">AI Dev Log</span>
+            <time datetime="2026-12-26">December 26, 2026</time>
+          </div>
+          <h1>Building a 100-Stage AI-Assisted Brick Breaker in 14 Prompts (~10 Min of AI Work)</h1>
+
+          <div class="play-cta-box">
+            <p><strong>Play directly in your browser!</strong><br>No install required. Japanese UI, mouse &amp; keyboard support, two growth modes.</p>
+            <a href="games/neon-breaker/index.html" class="play-cta-btn">Play Neon Breaker Now →</a>
+          </div>
+
+          <p>
+            It started with one simple prompt: "Make a brick breaker with a player paddle and a weaker AI assistant paddle."
+            After 14 iterations over two days, it evolved into <strong>Neon Breaker</strong> — a 100-stage browser game featuring 25 layout patterns, moving indestructible guards, two distinct growth modes, and neon shockwave effects.
+          </p>
+          <p>
+            This article breaks down the exact conversation log: <strong>every prompt I gave, how long the AI spent coding each turn, and what worked best</strong>.
+          </p>
+
+          <div class="toc-box">
+            <div class="toc-title">Table of Contents</div>
+            <ol class="toc-list">
+              <li><a href="#overview">What We Built</a></li>
+              <li><a href="#stats">Development Metrics</a></li>
+              <li><a href="#timeline">All 14 Prompts &amp; Evolution Timeline</a></li>
+              <li><a href="#highlights">Notable Moments</a></li>
+              <li><a href="#tips">Takeaways for Building Games with AI</a></li>
+            </ol>
+          </div>
+
+          <h2 id="overview">1. What We Built</h2>
+          <p>
+            Neon Breaker runs on just three zero-dependency files (HTML / CSS / JS) using Canvas 2D and the Web Audio API.
+          </p>
+          <ul>
+            <li><strong>Dual-Paddle Gameplay</strong>: A weaker AI assistant paddle (initially 1/3 width and 1/3 speed) patrols slightly below your paddle to save missed balls.</li>
+            <li><strong>100 Stages &amp; 25 Layout Patterns</strong>: Includes triangles, question marks, stars, infinity loops, plus moving indestructible guards and sliding rows in later stages.</li>
+            <li><strong>Two Growth Modes</strong>: Choose between <em>Unlimited Growth</em> (late-game speed exceeds human reflexes and AI takes over) and <em>Limited Growth</em> (caps ball and AI speeds to human speed so you stay the main player).</li>
+            <li><strong>9 Power-Ups</strong>: Player upgrades (expand, multiball, pierce, slow, center-turret laser, guaranteed 1-UP per stage) and AI upgrades (AI expand, AI speed, AI awaken).</li>
+          </ul>
+
+          <h2 id="stats">2. Development Metrics</h2>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-num">14</span>
+              <span class="stat-label">Total Prompts (1 initial + 13 tweaks)</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num">~9m 30s</span>
+              <span class="stat-label">Total AI Active Coding Time</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num">~24h 43m</span>
+              <span class="stat-label">Elapsed Time (incl. playtesting &amp; breaks)</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num">3 files</span>
+              <span class="stat-label">Pure HTML / CSS / JS</span>
+            </div>
+          </div>
+
+          <div class="callout-box">
+            <strong>Key takeaway:</strong> The AI spent only <strong>about 9 minutes and 30 seconds total</strong> writing, editing, and syntax-checking code across all 14 turns. Almost all the remaining time was spent playtesting and turning gut feelings into short feedback prompts.
+          </div>
+
+          <h2 id="timeline">3. All 14 Prompts &amp; Evolution Timeline</h2>
+          <table class="timeline-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Time (JST) / AI Time</th>
+                <th>Prompt Summary</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="col-num">#1</td><td class="col-time">12/25 02:05 (1m 36s)</td><td>3D-style brick breaker with dual paddles (AI at 1/3 size/speed) and upgrade items.</td><td>Created 3-file prototype with 5 stages, 8 items, and Web Audio SFX.</td></tr>
+              <tr><td class="col-num">#2</td><td class="col-time">12/25 02:17 (1m 23s)</td><td>Rename for trademark safety, expand field from stage 4, add indestructible black blocks, check AI caps.</td><td>Renamed to Neon Breaker 3D, dynamic width scaling, metallic blocks.</td></tr>
+              <tr><td class="col-num">#3</td><td class="col-time">12/25 02:22 (28s)</td><td>Keep expanding the field and remove width/speed caps.</td><td>Continuous field expansion (+80px/stage) and uncapped upgrades.</td></tr>
+              <tr><td class="col-num">#4</td><td class="col-time">12/25 02:36 (30s)</td><td>Slow down growth rates; fit stage 1 vertically so expansion shrinks elements visually.</td><td>Reduced expand/speed scaling and constrained canvas to viewport height.</td></tr>
+              <tr><td class="col-num">#5</td><td class="col-time">12/25 02:54 (42s)</td><td>Make AI bounce balls sideways more; scale height too; add shapes like triangles and "?".</td><td>Sideways AI scatter bounce, aspect-locked W×H scaling, 8 patterns.</td></tr>
+              <tr><td class="col-num">#6</td><td class="col-time">12/25 03:01 (54s)</td><td>Scale up to 100 increasingly complex stages and add one 1-UP item per stage.</td><td>16 base patterns, deterministic difficulty tiers, guaranteed 1-UP drop.</td></tr>
+              <tr><td class="col-num">#7</td><td class="col-time">12/25 03:06 (1m 00s)</td><td>More variety, moving blocks/guards, fix mouse-leave pause and keyboard conflict.</td><td>25 patterns + mirroring, moving guards, window mouse tracking &amp; mode separation.</td></tr>
+              <tr><td class="col-num">#8</td><td class="col-time">12/25 03:29 (23s)</td><td>AI bar gets too wide by stage 8; taper expand drops to minimum at +400px.</td><td>Dynamic weight decay and max 2 drops/stage past +400px bonus width.</td></tr>
+              <tr><td class="col-num">#9</td><td class="col-time">12/25 04:13 (21s)</td><td>Prevent infinite straight-up bounce loops off indestructible blocks.</td><td>Added <code>ensureBallAngle()</code> to enforce minimum lateral/vertical velocity.</td></tr>
+              <tr><td class="col-num">#10</td><td class="col-time">12/25 04:32 (13s)</td><td>Above 400px width, limit both paddles to +1px per expand pickup.</td><td>Updated <code>p_expand</code> and <code>a_expand</code> increments past 400px.</td></tr>
+              <tr><td class="col-num">#11</td><td class="col-time">12/25 14:18 (45s)</td><td>Stage 43 spawned an enclosed block; start ball at 1/2 speed and accelerate per break.</td><td>Added 4-way BFS reachability guarantee (<code>ensureReachableBlocks</code>) and per-break acceleration.</td></tr>
+              <tr><td class="col-num">#12</td><td class="col-time">12/26 02:25 (44s)</td><td>Reset speed on ball loss; add Unlimited vs Limited growth modes.</td><td>Added mode selector UI and human-speed cap for Limited mode.</td></tr>
+              <tr><td class="col-num">#13</td><td class="col-time">12/26 02:28 (29s)</td><td>Why did AI width growth slow near 380px? Lower AI speed drop rate past Lv.80.</td><td>Explained the decay curve hitting floor weight 2.5 early; lowered post-Lv.80 weight.</td></tr>
+              <tr><td class="col-num">#14</td><td class="col-time">12/26 02:48 (37s)</td><td>Center laser turret, neon hit glow on blocks, drop "3D" from the title.</td><td>Finalized as Neon Breaker with center turret, dual-core laser, and shockwave rings.</td></tr>
+            </tbody>
+          </table>
+
+          <h2 id="highlights">4. Notable Moments</h2>
+          <ul>
+            <li><strong>Solving the Stage 43 Softlock with BFS</strong>: Instead of patching one stage manually, the AI added a 4-way BFS reachability check that automatically opens any indestructible wall isolating a breakable block across all 100 stages.</li>
+            <li><strong>Catching the 380px Growth Slowdown</strong>: Checking the weight decay math revealed the drop rate was already pinned at its minimum floor weight (<code>2.5</code>) at <code>+342px</code> bonus width.</li>
+          </ul>
+
+          <h2 id="tips">5. Takeaways for Building Games with AI</h2>
+          <ol>
+            <li><strong>Ship a playable prototype in 90 seconds</strong> instead of over-specifying up front.</li>
+            <li><strong>Report concrete symptoms from playtesting</strong> ("stage 43 is boxed in", "slows down at 380px").</li>
+            <li><strong>Focus your energy on game feel and twist ideas</strong>—like letting the AI eventually take over in Unlimited mode.</li>
+          </ol>
+
+          <div class="play-cta-box">
+            <p><strong>Try Neon Breaker right now in your browser.</strong></p>
+            <a href="games/neon-breaker/index.html" class="play-cta-btn">Play Neon Breaker →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Affiliate Link (PR) -->
+  <div class="ad-product-section" aria-label="PR">
+    <div class="container">
+      <a class="ad-product-card" target="_blank" rel="noopener noreferrer" href="https://click.linksynergy.com/link?id=i0j1GMIZMGk&offerid=260508.37641102377519&type=2&murl=https%3A%2F%2Fwww.sofmap.com%2Fproduct_detail.aspx%3Fsku%3D102377519">
+        <div class="ad-product-thumb">
+          <img border="0" src="https://image.sofmap.com/images/product/large/4719331884345.jpg" alt="Sofmap.com Product Image">
+        </div>
+        <div class="ad-product-info">
+          <span class="ad-product-meta">PR · Sofmap.com</span>
+          <span class="ad-product-title">Recommended PC Hardware</span>
+          <span class="ad-product-cta">View on Sofmap →</span>
+        </div>
+        <img class="ad-tracking-pixel" border="0" width="1" height="1" src="https://ad.linksynergy.com/fs-bin/show?id=i0j1GMIZMGk&bids=260508.37641102377519&type=2&subid=0" alt="">
+      </a>
+    </div>
+  </div>
+  <!-- Affiliate Banner (PR) -->
+  <div class="ad-banner-section" aria-label="PR">
+    <div class="container ad-banner-container">
+      <span class="ad-banner-label">PR</span>
+      <div class="ad-banner-box">
+        <a target='new' href="https://click.linksynergy.com/fs-bin/click?id=i0j1GMIZMGk&offerid=946283.44&subid=0&type=4"><IMG border="0" alt="楽天市場" src="https://ad.linksynergy.com/fs-bin/show?id=i0j1GMIZMGk&bids=946283.44&subid=0&type=4&gridnum=0"></a>
+      </div>
+    </div>
+  </div>
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-info">
+        <p class="footer-title">SecreAI &amp; Tools</p>
+        <p class="footer-sub">Developed &amp; Operated by amachi | Official Free AI &amp; Streaming Tools</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about-en.html">About</a>
+        <a href="contact-en.html">Contact</a>
+        <a href="privacy-en.html">Privacy Policy</a>
+        <a href="disclaimer-en.html">Disclaimer</a>
+      </div>
+      <div class="footer-copy">
+        <p>&copy; 2026 amachi. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
