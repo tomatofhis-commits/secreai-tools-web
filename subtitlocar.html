@@ -32,6 +32,7 @@
         <a href="#obs-guide">OBS設定方法</a>
         <a href="#overlay-guide">オーバーレイ機能</a>
         <a href="#spec-guide">推奨モデル・スペック</a>
+        <a href="#changelog">更新記録</a>
         <a href="https://github.com/tomatofhis-commits/SubtitLocar" target="_blank" rel="noopener noreferrer" style="color: #7c3aed; font-weight: 700;">GitHub</a>
         <div class="lang-switcher">
           <button id="lang-btn" class="lang-btn" aria-label="Switch Language">
@@ -419,6 +420,46 @@
         </a>
       </div>
 
+    </div>
+  </section>
+
+  <!-- Update History Section -->
+  <section id="changelog" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">Changelog</div>
+        <h2 class="section-title">更新記録</h2>
+        <p class="section-description">SubtitLocar の主なアップデート履歴です。</p>
+      </div>
+
+      <div style="max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px;">
+        <article style="background: var(--surface, #fff); border: 1px solid var(--border); border-left: 4px solid #7c3aed; border-radius: 12px; padding: 24px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px;">
+            <h3 style="margin: 0; font-size: 1.2rem; color: var(--text-main);">v0.12 <span style="font-size: 0.9rem; font-weight: 500; color: var(--text-muted); margin-left: 8px;">2026-12-27</span></h3>
+            <span class="badge-subtitlocar" style="font-size: 0.8rem;">最新</span>
+          </div>
+          <p style="margin: 0 0 12px; color: var(--text-main);">起動後、翻訳開始時に設定パネルがまれに勝手に閉じてしまう不具合を修正しました。</p>
+          <ul style="margin: 0; padding-left: 20px; color: var(--text-muted); line-height: 1.75;">
+            <li><strong>Tkinter ルートウィンドウの一本化</strong>：設定パネル（<code>SettingsWindow</code>）とオーバーレイ表示（<code>OverlayWindowManager</code>）が同一スレッド内でそれぞれ独立した <code>tk.Tk()</code> を生成していた構造を解消し、単一の親ウィンドウを共有するように修正しました。</li>
+            <li><strong>イベントループ競合の解消</strong>：翻訳・オーバーレイ更新時の <code>update()</code> 競合によるUIスレッド異常終了の原因を取り除き、フォントの親ウィンドウ指定も明示しました。</li>
+            <li><strong>UIスレッドの例外ログ強化</strong>：万が一UIスレッドで予期せぬエラーが発生した場合でも原因を追跡できるよう、例外ログ出力を追加しました。</li>
+          </ul>
+        </article>
+
+        <article style="background: var(--surface, #fff); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px;">
+            <h3 style="margin: 0; font-size: 1.1rem; color: var(--text-main);">v0.11 <span style="font-size: 0.85rem; font-weight: 500; color: var(--text-muted); margin-left: 8px;">2026-08-18</span></h3>
+          </div>
+          <p style="margin: 0; color: var(--text-muted); line-height: 1.7;">OBS字幕表示において、タイプライター描画の途中で次の発話が開始された際に前の文章が中途半端に残ってしまう不具合を修正。描画中断時の未表示文字の自動補完、自動非表示タイマー（<code>scheduleAutoHide</code>）の確実な登録・重複防止を実装しました。</p>
+        </article>
+
+        <article style="background: var(--surface, #fff); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px;">
+            <h3 style="margin: 0; font-size: 1.1rem; color: var(--text-main);">v0.10 <span style="font-size: 0.85rem; font-weight: 500; color: var(--text-muted); margin-left: 8px;">2026-07-09</span></h3>
+          </div>
+          <p style="margin: 0; color: var(--text-muted); line-height: 1.7;">翻訳用ローカルLLMプロバイダとして <strong>LM Studio</strong>（OpenAI互換ストリーミングAPI）に対応し、Ollama との選択制を導入。モデル一覧の非同期取得によりUIフリーズを解消しました。</p>
+        </article>
+      </div>
     </div>
   </section>
 
